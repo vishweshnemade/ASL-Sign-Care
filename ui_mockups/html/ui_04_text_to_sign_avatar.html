@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge — Text-to-Sign Avatar Studio</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .grid { flex: 1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; min-height: 0; }
+  .stage-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .stage {
+    position: relative;
+    flex: 1;
+    background:
+      radial-gradient(circle at 46% 42%, rgba(45, 212, 191, 0.12), transparent 52%),
+      radial-gradient(circle at 46% 65%, rgba(129, 140, 248, 0.08), transparent 60%),
+      linear-gradient(180deg, #101b30 0%, #09101d 100%);
+    overflow: hidden;
+  }
+  .stage-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+  .pip {
+    position: absolute; top: 18px; right: 18px;
+    width: 248px; height: 230px;
+    background: rgba(8, 14, 26, 0.92);
+    border: 2px solid var(--teal);
+    border-radius: 16px;
+    box-shadow: 0 0 28px rgba(45, 212, 191, 0.22);
+    padding: 12px 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pip-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--teal); }
+  .stage-cap {
+    position: absolute; left: 18px; right: 18px; bottom: 16px;
+    background: rgba(7, 12, 23, 0.86);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(10px);
+  }
+  .dock {
+    padding: 14px 18px;
+    background: rgba(13, 20, 35, 0.95);
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .scrubber {
+    flex: 1; height: 8px; border-radius: 99px; background: #1c2944; position: relative; margin: 0 8px;
+  }
+  .scrubber-fill {
+    width: 58%; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--teal), var(--indigo));
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.45);
+  }
+  .scrubber-knob {
+    position: absolute; left: 58%; top: 50%; transform: translate(-50%, -50%);
+    width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--teal);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+  }
+  .skin-seg {
+    display: flex; background: #09101d; border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px;
+  }
+  .skin-seg span { padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .skin-seg span.on { background: var(--teal); color: #04211c; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .prompt-box {
+    background: #09101d; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px;
+    font-size: 17px; font-weight: 600; color: #f8fafc; line-height: 1.4;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .chip.on { border-color: var(--teal); color: var(--teal); background: var(--teal-dim); }
+  .gloss-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gloss {
+    padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 800;
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+  }
+  .gloss.cur {
+    background: var(--teal); color: #03221d; border-color: var(--teal);
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+  }
+  .gloss.spell { border-style: dashed; border-color: var(--indigo); color: #c7d2fe; }
+  .rule-item {
+    display: flex; justify-content: space-between; gap: 12px; padding: 8px 0;
+    border-bottom: 1px solid rgba(35, 50, 79, 0.7); font-size: 13px;
+  }
+  .rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rule-tag { color: var(--indigo); font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/>
+          <path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+        </svg>
+      </div>
+      <div class="brand-title">Sign<span>Bridge</span></div>
+      <div class="brand-sub">Text-to-Sign Avatar Studio</div>
+    </div>
+    <div class="nav-pills">
+      <div class="nav-pill">Live Translator</div>
+      <div class="nav-pill active">Text-to-Sign</div>
+      <div class="nav-pill">Two-Way Bridge</div>
+      <div class="nav-pill">Data Collector</div>
+      <div class="nav-pill">Analytics</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="pill indigo">ASL Grammar Engine Active</span>
+      <span class="pill teal"><span class="dot"></span> 60 FPS Canvas</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card stage-card">
+      <div class="stage">
+        <div class="stage-grid"></div>
+        <!-- Stylized Vector Avatar Signing -->
+        <svg viewBox="0 0 900 580" style="position:absolute;inset:0;width:100%;height:100%;">
+          <defs>
+            <linearGradient id="torso" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#223556"/><stop offset="100%" stop-color="#142038"/>
+            </linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3c6a5"/><stop offset="100%" stop-color="#d79b78"/>
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- Floor platform -->
+          <ellipse cx="380" cy="515" rx="220" ry="26" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.28)" stroke-width="1.5"/>
+          <!-- Torso & Jacket -->
+          <path d="M275 510 L292 315 Q380 285 468 315 L485 510 Z" fill="url(#torso)" stroke="#334b76" stroke-width="2"/>
+          <path d="M352 302 L380 370 L408 302" fill="none" stroke="#2dd4bf" stroke-width="3" opacity="0.65"/>
+          <!-- Neck & Head -->
+          <rect x="362" y="255" width="36" height="45" rx="14" fill="url(#skin)"/>
+          <ellipse cx="380" cy="198" rx="58" ry="68" fill="url(#skin)"/>
+          <!-- Hair -->
+          <path d="M322 188 Q322 122 380 122 Q438 122 438 188 Q425 148 380 150 Q335 148 322 188 Z" fill="#1e293b"/>
+          <!-- Facial expression (raised brows for WH-question) -->
+          <path d="M348 182 Q358 175 368 182" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M392 182 Q402 175 412 182" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="358" cy="196" r="4.5" fill="#1e293b"/><circle cx="402" cy="196" r="4.5" fill="#1e293b"/>
+          <path d="M366 226 Q380 236 394 226" fill="none" stroke="#9f5a44" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Left Arm (supporting hand in NAME sign) -->
+          <path d="M292 325 L240 420 L318 405" fill="none" stroke="#283d63" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="326" cy="402" r="14" fill="url(#skin)"/>
+          <!-- Right Arm & Active Signing Hand with Landmark Glow -->
+          <path d="M468 325 L522 405 L425 362" fill="none" stroke="#2dd4bf" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+          <path d="M468 325 L522 405 L425 362" fill="none" stroke="#283d63" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Active hand signing NAME (H-fingers tapping) -->
+          <g filter="url(#glow)">
+            <ellipse cx="412" cy="355" rx="18" ry="15" fill="url(#skin)" stroke="#2dd4bf" stroke-width="2.5"/>
+            <line x1="398" y1="350" x2="364" y2="335" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
+            <line x1="402" y1="360" x2="368" y2="346" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="364" cy="335" r="4" fill="#fff"/>
+            <circle cx="368" cy="346" r="4" fill="#fff"/>
+            <!-- Motion arc -->
+            <path d="M392 316 Q372 332 372 365" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <polygon points="372,371 366,360 378,360" fill="#fbbf24"/>
+          </g>
+          <!-- Landmark joints -->
+          <circle cx="468" cy="325" r="5" fill="#2dd4bf"/><circle cx="522" cy="405" r="5" fill="#2dd4bf"/>
+          <circle cx="292" cy="325" r="5" fill="#818cf8"/><circle cx="240" cy="420" r="5" fill="#818cf8"/>
+        </svg>
+
+        <!-- Hand Close-Up PiP -->
+        <div class="pip">
+          <div class="pip-head"><span>HAND CLOSE-UP</span><span class="pill teal" style="padding:2px 8px;font-size:10px;">2.2x ZOOM</span></div>
+          <svg viewBox="0 0 200 150" style="width:100%;height:145px;">
+            <g stroke="#2dd4bf" stroke-width="2.5" fill="none">
+              <path d="M95 125 L105 92 L125 65 L145 48"/>
+              <path d="M95 125 L92 88 L85 52 L82 26"/>
+              <path d="M95 125 L110 88 L112 52 L114 26"/>
+              <path d="M95 125 L75 98 L65 78"/>
+              <path d="M95 125 L62 108 L55 92"/>
+            </g>
+            <g fill="#eef4fc" stroke="#2dd4bf" stroke-width="1.5">
+              <circle cx="95" cy="125" r="4"/><circle cx="105" cy="92" r="3.5"/><circle cx="145" cy="48" r="4"/>
+              <circle cx="85" cy="52" r="3.5"/><circle cx="82" cy="26" r="4.5"/><circle cx="114" cy="26" r="4.5"/>
+              <circle cx="65" cy="78" r="3.5"/><circle cx="55" cy="92" r="3.5"/>
+            </g>
+            <text x="12" y="142" fill="#8ea3c2" font-size="11" font-family="Segoe UI">H-handshape · double tap</text>
+          </svg>
+          <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
+            <span>Pose: <b style="color:var(--text)">2-Hand Contact</b></span>
+            <span style="color:var(--amber);font-weight:700;">Tap ×2</span>
+          </div>
+        </div>
+
+        <!-- Stage Caption -->
+        <div class="stage-cap">
+          <div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-weight:800;">Now Signing</div>
+            <div style="font-size:20px;font-weight:800;margin-top:2px;">NAME <span style="font-size:13px;color:var(--teal);font-weight:600;margin-left:8px;">Word Sign • Both Hands</span></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="pill amber">Facial Cue: Brows Up (WH-Q)</span>
+            <span class="pill">01.8s / 03.2s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls Dock -->
+      <div class="dock">
+        <button class="btn primary">❚❚ Pause</button>
+        <button class="btn">◀ Prev</button>
+        <button class="btn">Next ▶</button>
+        <div class="scrubber"><div class="scrubber-fill"></div><div class="scrubber-knob"></div></div>
+        <span class="pill" style="padding:7px 12px;">Speed: <b style="color:var(--teal);margin-left:4px;">0.5x</b></span>
+        <div class="skin-seg">
+          <span class="on">Base</span><span>Robo</span><span>Fox</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-label"><span>What Should The Avatar Sign?</span><span style="color:var(--teal);">English Input</span></div>
+        <div class="prompt-box">Hello, what is your name?</div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn primary" style="flex:1;">Sign It Now</button>
+          <button class="btn indigo">🎙 Voice Speak</button>
+        </div>
+        <div class="chips">
+          <span class="chip on">Hello, what is your name?</span>
+          <span class="chip">My name is Anita.</span>
+          <span class="chip">Do you want help?</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label"><span>Sign Sequence (ASL Gloss Order)</span><span style="color:var(--teal);">100% Vocabulary Match</span></div>
+        <div class="gloss-row">
+          <span class="gloss">HELLO</span>
+          <span style="color:var(--dim);">→</span>
+          <span class="gloss">YOUR</span>
+          <span style="color:var(--dim);">→</span>
+          <span class="gloss cur">NAME</span>
+          <span style="color:var(--dim);">→</span>
+          <span class="gloss">WHAT</span>
+          <span style="color:var(--dim);">→</span>
+          <span class="gloss spell">A-N-I-T-A</span>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;flex-direction:column;">
+        <div class="card-label"><span>How ASL Grammar Rules Decided</span><span class="pill indigo" style="padding:2px 8px;font-size:10px;">rules.js</span></div>
+        <div class="rule-item"><span class="rule-tag">Drop Copula</span><span style="color:var(--muted);">Removed auxiliary verb <b>"is"</b> (not signed in ASL)</span></div>
+        <div class="rule-item"><span class="rule-tag">WH-Question</span><span style="color:var(--muted);">Moved <b>WHAT</b> to end of clause + brow raise</span></div>
+        <div class="rule-item"><span class="rule-tag">Possessive</span><span style="color:var(--muted);">Mapped <b>"your"</b> → open-palm directional sign <b>YOUR</b></span></div>
+        <div class="rule-item"><span class="rule-tag">Proper Noun</span><span style="color:var(--muted);">Queued fingerspelling fallback for names</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

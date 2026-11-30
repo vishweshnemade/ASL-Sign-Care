@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge</title>
+<style>
+:root{--line:#23324f;--ac:#2dd4bf;--ind:#818cf8;--tx:#eef4fc;--mu:#8ea3c2}
+*{box-sizing:border-box;margin:0;padding:0}html{background:#0b1220}
+body{min-height:100vh;color:var(--tx);font:15px 'Segoe UI','Inter',system-ui,sans-serif;background:radial-gradient(900px 520px at 12% 20%,rgba(45,212,191,.16),transparent 65%),radial-gradient(850px 560px at 90% 75%,rgba(129,140,248,.18),transparent 65%),linear-gradient(180deg,#080e1a,#0b1220);background-attachment:fixed}
+.app{max-width:1380px;margin:0 auto;padding:22px 30px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em}.brand b{color:var(--ac)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:9px 16px;border-radius:10px;color:var(--mu);text-decoration:none;font-weight:600}nav a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.pill{padding:8px 16px;border-radius:999px;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.1);color:var(--ac);font-size:13px;font-weight:700}
+.hero{text-align:center;padding:56px 0 34px}.hero h1{font-size:50px;letter-spacing:-.03em;line-height:1.1}.hero p{color:var(--mu);font-size:20px;margin-top:14px}
+.cta{display:inline-block;margin-top:28px;padding:16px 32px;border-radius:14px;background:linear-gradient(135deg,#2dd4bf,#14b8a6);color:#03221d;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 10px 36px rgba(45,212,191,.38);transition:transform .15s}.cta:hover{transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:rgba(18,26,43,.78);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(12px);transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.6);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 30px rgba(45,212,191,.12)}
+.card h3{font-size:18px;margin:0 0 4px}.card p{font-size:13px;color:var(--mu);line-height:1.45;min-height:38px}
+.ico{width:42px;height:42px;border-radius:12px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.art{height:150px;border-radius:14px;background:#070d18;border:1px solid var(--line);margin-top:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.foot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}.foot span{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(18,26,43,.7);color:var(--mu);font-size:13px;font-weight:600}
+.tag{font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 8px;border-radius:99px;background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.4);margin-left:6px;vertical-align:middle}
+</style></head><body><div class="app">
+<div class="top"><div class="brand"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.7"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/></svg><span>Sign<b>Bridge</b></span></div>
+<nav><a href="live/">Live Translator</a><a href="fingerspell/">Text-to-Sign Avatar</a><a href="bridge/">Two-Way Bridge</a><a href="learn/">Learn ASL</a><a href="collector/">Data Studio</a></nav>
+<span class="pill">● Runs in your browser · nothing is uploaded</span></div>
+<section class="hero"><h1>Real-Time Sign Language Translation</h1><p>Hand-landmark recognition and a signing avatar, both directions, on your own computer.</p><a class="cta" href="live/">Start Live Translation →</a></section>
+<div class="grid">
+<a class="card" href="live/"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><h3>Live Sign-to-Text</h3><p>Sign at the camera. Letters and words become a spoken sentence.</p>
+<div class="art"><svg viewBox="0 0 200 150" width="100%" height="100%"><g stroke="#2dd4bf" stroke-width="2" fill="none" opacity=".9"><path d="M100 130 L100 90 L78 62 L70 36 M100 90 L96 52 L95 24 M100 90 L108 52 L110 26 M100 90 L124 64 L134 40 M100 112 L70 96 L56 84"/></g><g fill="#eef4fc"><circle cx="70" cy="36" r="4"/><circle cx="95" cy="24" r="4"/><circle cx="110" cy="26" r="4"/><circle cx="134" cy="40" r="4"/><circle cx="56" cy="84" r="4"/><circle cx="100" cy="130" r="5"/></g></svg></div></a>
+<a class="card" href="fingerspell/"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></div><h3>Text-to-Sign Avatar <span class="tag">NEW</span></h3><p>Type or speak. The 3D avatar spells it in ASL, letter by letter. Also used inside the Two-Way Bridge.</p><div class="art"><img src="assets/avatar_card.png" alt="3D avatar signing" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%"></div>
+</a>
+<a class="card" href="bridge/"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></div><h3>Two-Way Bridge</h3><p>One screen: the deaf person signs, the hearing person types, the avatar signs back.</p>
+<div class="art"><svg viewBox="0 0 200 150" width="100%" height="100%"><rect x="14" y="26" width="110" height="38" rx="14" fill="#10312f" stroke="#2dd4bf"/><rect x="76" y="84" width="110" height="38" rx="14" fill="#1f2a4a" stroke="#818cf8"/><g fill="#2dd4bf"><rect x="28" y="38" width="4" height="14"/><rect x="38" y="32" width="4" height="26"/><rect x="48" y="40" width="4" height="10"/><rect x="58" y="34" width="4" height="22"/><rect x="68" y="40" width="4" height="12"/></g><g fill="#818cf8"><rect x="92" y="96" width="4" height="14"/><rect x="102" y="92" width="4" height="22"/><rect x="112" y="98" width="4" height="10"/><rect x="122" y="94" width="4" height="18"/></g></svg></div></a>
+<a class="card" href="learn/"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg></div><h3>Learn ASL <span class="tag">NEW</span></h3><p>Lessons, practice and quizzes for the ASL alphabet, with XP, streaks, badges and a 3D avatar tutor.</p>
+<div class="art"><svg viewBox="0 0 200 150" width="100%" height="100%"><g font-family="Segoe UI" font-weight="800" font-size="22" text-anchor="middle"><rect x="30" y="22" width="54" height="46" rx="10" fill="#0b1424" stroke="#23324f"/><text x="57" y="53" fill="#2dd4bf">A</text><rect x="100" y="22" width="54" height="46" rx="10" fill="#0b1424" stroke="#23324f"/><text x="127" y="53" fill="#eef4fc">B</text></g><rect x="30" y="84" width="124" height="10" rx="5" fill="#0b1424" stroke="#23324f"/><rect x="30" y="84" width="78" height="10" rx="5" fill="#2dd4bf"/><text x="30" y="118" fill="#fbbf24" font-family="Segoe UI" font-weight="800" font-size="14">Day 1 · Letters A–E</text></svg></div></a>
+</div>
+<div class="foot"><span>Letters A–Z and common words</span><span>Static + motion recogniser (J, Z, words)</span><span>Grammar rules: is / are / am / the are not signed</span><span><a href="collector/" style="color:inherit;text-decoration:none">Data Studio: record and train →</a></span></div>
+</div></body></html>

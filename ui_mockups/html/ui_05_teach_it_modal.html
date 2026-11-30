@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge — Teach It & Active Correction</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .backdrop {
+    flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; position: relative; min-height: 0;
+  }
+  .dimmed { opacity: 0.32; filter: blur(1.5px); pointer-events: none; }
+  .modal-layer {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(5, 9, 18, 0.56);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+  }
+  .modal {
+    width: 820px;
+    background: linear-gradient(180deg, rgba(20, 30, 50, 0.98) 0%, rgba(14, 21, 36, 0.98) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.42);
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 45px rgba(45, 212, 191, 0.14);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; }
+  .sentence-bar {
+    background: #09101d; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .tok {
+    display: inline-block; padding: 5px 11px; border-radius: 8px; font-weight: 800; font-size: 16px;
+    background: var(--panel2); border: 1px solid var(--line); margin-right: 6px;
+  }
+  .tok.bad {
+    background: var(--amber-dim); border-color: var(--amber); color: var(--amber);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+  }
+  .mid-grid { display: grid; grid-template-columns: 240px 1fr; gap: 18px; }
+  .replay-box {
+    background: #070d18; border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cand-row { display: flex; gap: 10px; margin-top: 8px; }
+  .cand {
+    flex: 1; padding: 11px 12px; border-radius: 12px; background: #0a1324; border: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px;
+  }
+  .cand.sel {
+    background: var(--teal-dim); border-color: var(--teal); color: var(--teal);
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.2);
+  }
+  .select-box {
+    margin-top: 10px; background: #09101d; border: 1px solid var(--line); border-radius: 11px;
+    padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700;
+  }
+  .rec-strip {
+    background: rgba(129, 140, 248, 0.09); border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .ring {
+    width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--coral);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fda4af;
+    background: var(--coral-dim);
+  }
+  .modal-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/>
+          <path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+        </svg>
+      </div>
+      <div class="brand-title">Sign<span>Bridge</span></div>
+      <div class="brand-sub">Active Correction & Personalization</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <span class="pill teal"><span class="dot"></span> Models: Ready</span>
+      <span class="pill amber">3 Local Corrections Saved</span>
+    </div>
+  </header>
+
+  <div class="backdrop">
+    <div class="card dimmed" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card-label"><span>Live Camera Feed</span><span>60 FPS</span></div>
+      <div style="flex:1;background:#070d18;border-radius:14px;border:1px solid var(--line);"></div>
+    </div>
+    <div class="card dimmed" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-label"><span>Conversation Log</span></div>
+      <div style="padding:14px;background:#0a1324;border-radius:12px;">10:42 AM — HELLO, MY NAME IS ALEX.</div>
+      <div style="padding:14px;background:#0a1324;border-radius:12px;">10:43 AM — PLEASE WANT WATER</div>
+    </div>
+
+    <div class="modal-layer">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <div style="font-size:21px;font-weight:800;letter-spacing:-0.01em;">Teach SignBridge • Fix & Retrain Sign</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Your correction updates the transcript and saves the 30-frame landmark clip for retraining.</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="pill teal">3 Corrections Saved</span>
+            <button class="btn ghost" style="padding:7px 12px;">✕</button>
+          </div>
+        </div>
+
+        <div class="sentence-bar">
+          <div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:7px;">Selected Conversation Token (10:43 AM)</div>
+            <div>
+              <span class="tok">PLEASE</span>
+              <span class="tok bad">WANT ✎</span>
+              <span class="tok">W-A-T-E-R</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill amber">Detected Confidence: 44%</span>
+          </div>
+        </div>
+
+        <div class="mid-grid">
+          <div class="replay-box">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--muted);">
+              <span>CLIP REPLAY</span><span style="color:var(--teal);">30 frames</span>
+            </div>
+            <svg viewBox="0 0 200 155" style="width:100%;height:145px;">
+              <rect x="0" y="0" width="200" height="155" rx="8" fill="#060b14"/>
+              <g stroke="#2dd4bf" stroke-width="2.5" fill="none">
+                <path d="M100 130 L100 95 L82 65 L75 40"/>
+                <path d="M100 95 L100 58 L100 32"/>
+                <path d="M100 95 L118 62 L122 36"/>
+                <path d="M100 95 L134 74 L142 52"/>
+                <path d="M100 112 L72 95 L56 85"/>
+              </g>
+              <g fill="#fbbf24">
+                <circle cx="100" cy="130" r="4"/><circle cx="75" cy="40" r="4"/><circle cx="100" cy="32" r="4"/>
+                <circle cx="122" cy="36" r="4"/><circle cx="142" cy="52" r="4"/><circle cx="56" cy="85" r="4"/>
+              </g>
+              <path d="M60 115 Q100 142 140 115" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
+              <span>▶ Playing clip</span><span>Motion: 2 hands</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Top Alternative Predictions — Pick Right Sign</div>
+              <div class="cand-row">
+                <div class="cand sel"><span>✓ HELP</span><span>41%</span></div>
+                <div class="cand"><span>PLEASE</span><span>28%</span></div>
+                <div class="cand"><span>STOP</span><span>14%</span></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:8px;">Or Choose From Full Vocabulary</div>
+              <div class="select-box">
+                <span>Selected Label: <b style="color:var(--teal);margin-left:6px;">HELP (Motion • 2 Hands)</b></span>
+                <span style="color:var(--muted);">▾</span>
+              </div>
+            </div>
+            <div class="rec-strip">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="ring">3s</div>
+                <div>
+                  <div style="font-size:14px;font-weight:700;">Record a Missed Sign Example</div>
+                  <div style="font-size:12px;color:var(--muted);">Capture a fresh 3-second landmark sequence for <b>HELP</b></div>
+                </div>
+              </div>
+              <button class="btn indigo">● Record 3s</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <div style="display:flex;gap:10px;">
+            <button class="btn ghost" style="color:#fda4af;border-color:rgba(244,63,94,0.35);">Not a sign (Remove)</button>
+            <button class="btn ghost">⬇ Export Corrections (.zip)</button>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn ghost">Cancel</button>
+            <button class="btn primary">Save Correction & Update Log</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

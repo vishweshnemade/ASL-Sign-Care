@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge Live: Sign to Text</title>
+<style>
+html{background:#0b1220}
+:root{--bg:#070d18;--panel:rgba(18,26,43,.88);--p2:#172238;--line:#23324f;--ac:#2dd4bf;--acd:rgba(45,212,191,.14);--ind:#818cf8;--indd:rgba(129,140,248,.16);--am:#fbbf24;--rd:#f43f5e;--tx:#eef4fc;--mu:#8ea3c2;--dim:#5d7294}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--tx);font:15px 'Segoe UI','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 520px at 15% 8%,rgba(45,212,191,.10),transparent 65%),radial-gradient(850px 520px at 88% 12%,rgba(129,140,248,.11),transparent 65%),linear-gradient(180deg,#080e1a,#0b1220);background-attachment:fixed}
+.app{max-width:1560px;margin:0 auto;padding:16px 22px 28px}
+header.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;background:rgba(14,21,36,.85);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.bm{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,rgba(45,212,191,.22),rgba(129,140,248,.22));border:1px solid rgba(45,212,191,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(45,212,191,.2)}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em}.logo b{color:var(--ac)}.bs{font-size:13px;color:var(--mu);padding-left:12px;border-left:1px solid var(--line)}
+nav{display:flex;gap:6px;background:#09101d;padding:5px;border-radius:12px;border:1px solid var(--line);flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mu);text-decoration:none}nav a:hover{color:var(--tx)}nav a.on{background:var(--ac);color:#04211c;box-shadow:0 0 18px rgba(45,212,191,.35)}nav a.soon{opacity:.5;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#0b1424;color:var(--mu)}.pill.ok{border-color:rgba(45,212,191,.5);background:var(--acd);color:var(--ac)}.pill.bad{border-color:rgba(244,63,94,.55);background:rgba(244,63,94,.16);color:#fda4af}
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+body.embed header.topbar,body.embed aside,body.embed #bSayRow{display:none}body.embed .wrap{grid-template-columns:1fr}body.embed .app{padding:6px}body.embed .card{margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+h4{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--mu);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.cam{position:relative;background:#050a14;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line)}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);text-align:center;padding:20px;background:radial-gradient(circle at 50% 45%,rgba(45,212,191,.10),transparent 60%)}
+.hold{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(7,12,23,.82);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;backdrop-filter:blur(8px)}
+.bar{height:6px;border-radius:99px;background:#1c2944;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ind));width:0;box-shadow:0 0 12px rgba(45,212,191,.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:var(--p2);color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.btn:hover{border-color:var(--ac)}
+.btn.p{background:linear-gradient(135deg,#2dd4bf,#14b8a6);border-color:#2dd4bf;color:#03221d;box-shadow:0 6px 22px rgba(45,212,191,.32)}.btn.on{border-color:var(--am);color:var(--am);background:rgba(251,191,36,.14)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:38px}.g{padding:7px 14px;border-radius:999px;background:#0b1424;border:1px solid var(--line);font-weight:700;font-size:14px}.g.l{border-style:dashed;border-color:var(--ind);color:#c7d2fe;background:var(--indd)}.g.u{color:var(--mu);font-weight:500;border-color:transparent;background:transparent;padding-left:0}
+.big{font-size:34px;font-weight:800;line-height:1.2;min-height:50px;letter-spacing:-.02em}.cf{font-size:12px;font-weight:700;margin-top:6px}.cf.high{color:var(--ac)}.cf.medium{color:var(--am)}.cf.low{color:#fda4af}
+.log{max-height:260px;overflow:auto;font-size:15px}.log>div{padding:10px 0;border-bottom:1px solid rgba(35,50,79,.7)}
+.hint{color:var(--mu);font-size:13px;line-height:1.5}
+select,input[type=range]{background:#09101d;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;font-weight:600}input[type=range]{padding:0;accent-color:var(--ac);width:100%}
+.pal{display:flex;flex-wrap:wrap;gap:6px}.pal .g{cursor:pointer;font-size:12.5px;padding:5px 10px;border-radius:8px}.pal .g:hover{border-color:var(--ac)}
+details summary{cursor:pointer;color:var(--mu);font-size:13px;font-weight:700;margin-bottom:8px}
+.tk{cursor:pointer;border-bottom:2px solid var(--am);margin-right:7px;display:inline-block;color:var(--tx)}.tk:hover{color:var(--ac);border-color:var(--ac)}
+.fix{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}.ok2{color:var(--ac)}
+.err{color:#fda4af;font-size:13px;margin-top:8px;white-space:pre-wrap}
+</style></head><body><script>if(window!==window.top)document.body.className='embed'</script><div class="app">
+<header class="topbar"><div class="brand"><div class="bm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/></svg></div><div class="logo">Sign<b>Bridge</b></div><div class="bs">Live Translator</div></div>
+<div class="row" style="margin:0"><span class="pill" id="pModel">models: loading</span><span class="pill" id="pCam">camera: off</span><span class="pill" id="pFps">- fps</span></div></header>
+<div class="wrap">
+<main>
+ <div class="card"><div class="cam" id="cam"><video id="vid" playsinline muted></video><canvas id="ov"></canvas>
+  <div class="ph" id="ph"><span>Press <b>Start camera</b>. Sit so your head and both shoulders are visible, plain light, hands inside the picture.</span></div>
+  <div class="hold" id="holdBox" hidden><span id="holdTxt"></span><span id="holdState"></span></div></div>
+  <div class="row"><button class="btn p" id="bStart">Start camera</button><button class="btn" id="bCal">Calibrate right hand</button>
+   <select id="sMode" title="What the recogniser listens for"><option value="auto">Auto: words and letters together</option><option value="letters">Letters only (spell anything)</option><option value="words">Words only</option></select>
+   <select id="sDom"><option value="right">I sign letters with my right hand</option><option value="left">I sign letters with my left hand</option></select></div>
+  <div class="hint" id="calNote" style="margin-top:6px"></div><div class="err" id="err"></div></div>
+ <div class="card"><h4><span>Recognised signs (in order)</span></h4><div class="chips" id="chips"><span class="g u">nothing yet</span></div>
+  <div class="hint" id="unsure" style="margin-top:6px"></div></div>
+</main>
+<aside>
+ <div class="card"><h4><span>Live translated sentence</span></h4><div class="big" id="sent">&nbsp;</div><div id="sentCf"></div>
+  <div class="row"><button class="btn p" id="bSay">🔊 Speak aloud now</button><button class="btn" id="bClear">Clear</button><label class="hint"><input type="checkbox" id="spk" checked> Speak automatically</label></div></div>
+ <div class="card"><h4><span>Conversation log</span><span style="text-transform:none;letter-spacing:0;font-weight:500">Click any word to teach or correct</span></h4><div class="log" id="log"><div class="first hint">The deaf person starts. Each finished sentence appears here.</div></div></div>
+ <div class="card"><h4>Teach it (fix mistakes)</h4>
+  <div class="hint">Wrong word or letter in the conversation above? <b>Click it</b> and choose the right sign. It is corrected there and saved as a new recording for retraining.</div>
+  <div class="row"><select id="mSel"></select><button class="btn" id="mRec">Record a missed sign (3 s)</button></div>
+  <div class="hint" id="mNote" style="margin-top:4px"></div>
+  <div class="hint" id="fixCount" style="margin-top:6px">Saved corrections: 0</div>
+  <div class="row"><button class="btn" id="fixExp">Download my corrections (.zip)</button><button class="btn" id="fixClr">Delete saved</button></div><div class="hint" id="fixNote"></div></div>
+ <div class="card"><details><summary>Tuning (change only if recognition feels off)</summary>
+  <div class="hint">Pause that ends a sentence (hands down; doubled if your hand stays up): <b id="vP">3</b> s</div><input type="range" id="rP" min="0.8" max="6" step="0.1" value="3">
+  <div class="hint">Time to hold a letter still: <b id="vH">0.6</b> s</div><input type="range" id="rH" min="0.3" max="1.2" step="0.05" value="0.6">
+  <div class="hint">Letter confidence needed: <b id="vL">65</b> %</div><input type="range" id="rL" min="40" max="95" step="5" value="65">
+  <div class="hint">Unknown-sign strictness (lower = rejects more): <b id="vU">1.1</b></div><input type="range" id="rU" min="0.6" max="2" step="0.1" value="1.1">
+  <div class="hint">Word confidence needed: <b id="vW">50</b> %</div><input type="range" id="rW" min="30" max="95" step="5" value="50"></details>
+  <details><summary>Backup: add a sign by hand (not the camera)</summary><div class="pal" id="pal"></div><div class="hint" style="margin-top:6px">Clearly manual input. Use only if the camera misses something during a demo.</div></details></div>
+</aside></div>
+<script src="../shell.js"></script><script src="../collector/vocab.js"></script><script src="../signtext/grammar.js"></script><script src="engine.js"></script><script src="correct.js"></script>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const WORDS=['HELLO','MY','YES','NO','HELP','PLEASE','THANK YOU','WHAT','HOW','GOOD','BEAUTIFUL','STOP','SORRY','NAME','WHERE','YOU','LOVE','WANT','FINISH'];
+let engine=null, fps=0, camOn=false, shown=[], lastSentence='';
+const store={get:(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const calib={rightLabel:store.get('sb_rightLabel','Right')};
+/* ---------- models ---------- */
+async function loadModels(){
+  try{
+    const [s,m]=await Promise.all(['static','motion'].map(k=>fetch('../model/'+k+'_model.json').then(r=>{if(!r.ok)throw new Error(k+'_model.json not found (serve the signbridge folder, not live)');return r.json()})));
+    const [rs,rm]=await Promise.all(['static','motion'].map(k=>fetch('../model/reject_'+k+'.json').then(r=>r.ok?r.json():null).catch(()=>null)));
+    const wmo=await fetch('../model/word_motion.json').then(r=>r.ok?r.json():null).catch(()=>null);
+    engine=new SBEngine.Engine({static:s,motion:m,rejectStatic:rs,rejectMotion:rm,wordMotion:wmo},{mode:$('#sMode').value,dominant:$('#sDom').value});
+    $('#pModel').textContent='models: ready ('+s.labels.length+' letters, '+m.labels.length+' words/J/Z'+(rs&&rm?', unknown-sign check on':', unknown-sign check OFF: reject files missing')+')';$('#pModel').className='pill ok';
+  }catch(e){$('#pModel').textContent='models: failed';$('#pModel').className='pill bad';$('#err').textContent='Could not load the model files: '+e.message+'\nStart the server inside the signbridge folder: python -m http.server 8000, then open http://127.0.0.1:8000/live/';}
+}
+/* ---------- display ---------- */
+function chipsHtml(tokens){
+  if(!tokens.length)return '<span class="g u">nothing yet</span>';
+  const out=[];let buf='';
+  tokens.forEach(k=>{if(/^[A-Z]$/.test(k))buf+=k;else{if(buf){out.push('<span class="g l">'+buf.split('').join('-')+'</span>');buf='';}out.push('<span class="g">'+esc(k)+'</span>')}});
+  if(buf)out.push('<span class="g l">'+buf.split('').join('-')+'</span>');
+  return out.join('');
+}
+function refresh(){
+  const tk=engine?engine.tokens:[];$('#chips').innerHTML=chipsHtml(tk);
+  if(tk.length){const r=SignGrammar.translate(tk);$('#sent').textContent=r.text+'  …';$('#sentCf').innerHTML=cfHtml(r);}
+}
+function cfHtml(r){return `<div class="cf ${r.confidence}">confidence: ${r.confidence}${r.alternatives.length?' · could also mean: '+r.alternatives.map(esc).join(' / '):''}</div>`}
+function speak(t){if(!$('#spk').checked||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u)}catch(e){}}
+const entries=[];let pick=null;
+function entryHtml(en){return '<span class="hint">Deaf person ('+en.time+'):</span> <b>'+esc(SignGrammar.translate(en.tokens).text||'')+'</b><div class="hint">signs (click one to correct it): '+en.tokens.map((k,i)=>'<span class="tk" data-e="'+en.id+'" data-i="'+i+'">'+esc(k)+'</span>').join('')+'</div>'}
+function finish(tokens,cl){
+  if(!tokens.length)return;const r=SignGrammar.translate(tokens);if(!r.text)return;
+  $('#sent').textContent=r.text;$('#sentCf').innerHTML=cfHtml(r);lastSentence=r.text;
+  const lg=$('#log');const fst=lg.querySelector('.first');if(fst)fst.remove();
+  const en={id:entries.length,tokens:tokens.slice(),clips:cl||tokens.map(()=>null),time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};
+  const d=document.createElement('div');d.id='en'+en.id;d.innerHTML=entryHtml(en);en.el=d;entries.push(en);lg.insertBefore(d,lg.firstChild);
+  speak(r.text);$('#chips').innerHTML=chipsHtml([]);
+  try{if(window.parent!==window)window.parent.postMessage({sb:'sentence',text:r.text,tokens:tokens.slice()},'*')}catch(e){}
+}
+const ALL=WORDS.concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+$('#mSel').innerHTML=ALL.map(w=>'<option>'+w+'</option>').join('');
+async function fixCount(){const c=await SBC.counts();$('#fixCount').textContent='Saved corrections: '+c.total+(c.total?'  ('+Object.entries(c.by).map(([k,v])=>k+' '+v).join(', ')+')':'')}
+$('#log').addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('.tk');if(!t)return;
+  const en=entries[+t.dataset.e],i=+t.dataset.i;if(!en)return;if(pick)pick.remove();
+  const box=document.createElement('div');box.className='fix';pick=box;
+  const al=((en.clips[i]&&en.clips[i].alts)||[]).filter(x=>x!==en.tokens[i]).slice(0,2);
+  box.innerHTML='It shows <b>'+esc(en.tokens[i])+'</b>'+(al.length?' (it also considered: '+al.map(x=>'<button class="btn" data-a="alt" data-v="'+esc(x)+'">'+esc(x)+'</button>').join(' ')+')':'')+'. The right sign is: <select>'+ALL.map(w=>'<option'+(w===en.tokens[i]?' selected':'')+'>'+w+'</option>').join('')+'</select> <button class="btn" data-a="fix">Save correction</button> <button class="btn" data-a="del">It was not a sign: remove</button> <button class="btn" data-a="x">Cancel</button><div class="hint" data-m></div>';
+  en.el.appendChild(box);
+  box.onclick=async ev=>{const a=ev.target.dataset&&ev.target.dataset.a;if(!a)return;const msg=box.querySelector('[data-m]');
+    if(a==='alt'){box.querySelector('select').value=ev.target.dataset.v;return}
+    if(a==='x'){box.remove();pick=null;return}
+    if(a==='del'){en.tokens.splice(i,1);en.clips.splice(i,1);en.el.innerHTML=en.tokens.length?entryHtml(en):'<span class="hint">(removed)</span>';pick=null;return}
+    const lab=box.querySelector('select').value,res=await SBC.save(lab,en.clips[i]&&en.clips[i].rows,'Live correction',en.tokens[i]);
+    const was=en.tokens[i];en.tokens[i]=lab;en.el.innerHTML=entryHtml(en);pick=null;
+    const note=document.createElement('div');note.className='hint '+(res.ok?'ok2':'');note.textContent=res.ok?(was===lab?'Saved as another example of '+lab+'.':'Corrected '+was+' to '+lab+' and saved for retraining.'):'Corrected on screen, but not saved: '+res.error;en.el.appendChild(note);fixCount();
+  };
+});
+$('#mRec').onclick=async()=>{if(!camOn){$('#mNote').textContent='Start the camera first.';return}const lab=$('#mSel').value;$('#mRec').disabled=true;
+  const res=await SBC.record(lab,3,m=>{$('#mNote').textContent=m});$('#mRec').disabled=false;
+  $('#mNote').textContent=res.ok?'Saved a recording of '+lab+'.':'Not saved: '+res.error;fixCount()};
+$('#fixExp').onclick=async()=>{const r=await SBC.exportZip();$('#fixNote').textContent=r.ok?'Downloaded '+r.n+' recordings ('+r.mb.toFixed(2)+' MB). Send this .zip along with your old export.':r.error};
+$('#fixClr').onclick=async()=>{if(confirm('Delete all saved corrections in this browser? Download them first.')){await SBC.wipe();fixCount();$('#fixNote').textContent='Deleted.'}};
+function handle(events){
+  SBC.events(events);
+  events.forEach(e=>{
+    if(e.type==='sentence')finish(e.tokens,SBC.takeClips(e.tokens.length));
+    else if(e.type==='unsure')$('#unsure').textContent=e.unknown?'Unknown sign: it does not match any sign I was taught, so no text is given.':'Saw a movement but was not sure (best guess '+e.best+', '+Math.round(e.conf*100)+'%). Try again, a little slower.';
+    else if(e.type==='sign')$('#unsure').textContent='';
+  });
+  if(events.length)refresh();
+}
+/* ---------- frames from the camera ---------- */
+function assign(hands){
+  const s=[null,null];
+  if(hands.length===1){const h=hands[0];s[h.label===calib.rightLabel?0:1]=h;}
+  else if(hands.length>=2){const a=hands.slice(0,2).sort((p,q)=>p.norm[0]-q.norm[0]);
+    if(a[0].label!==a[1].label){for(const h of a)s[h.label===calib.rightLabel?0:1]=h}else{s[0]=a[0];s[1]=a[1]}}
+  return s;
+}
+let calibCollect=null;
+function onFrame(raw){
+  if(calibCollect&&raw.hands.length===1){const l=raw.hands[0].label;calibCollect[l]=(calibCollect[l]||0)+1}
+  if(!engine)return;
+  const sl=assign(raw.hands);SBC.frame(raw,sl);const ev=engine.push(sl,raw.pose,raw.t);handle(ev);
+  const st=engine.status;$('#holdBox').hidden=false;
+  $('#holdTxt').innerHTML=st.letter&&st.hold>0?('Holding: <b>'+st.letter+'</b> '+Math.round(st.conf*100)+'%<div class="bar"><i style="width:'+Math.round(st.hold*100)+'%"></i></div>'):(engine.status.unknown?'Unknown hand shape (not a taught letter)':(raw.hands.length?'Hand seen':'No hand'));
+  $('#holdState').textContent=engine.state==='motion'?'movement…':(!raw.pose?'shoulders not seen':(st.expectSpell?'spell the word now…':(st.endIn>0&&engine.tokens.length?'sentence ends in '+Math.ceil(st.endIn)+' s: keep signing to add more':'')));
+  draw(raw);
+}
+const ov=$('#ov'),ctx=ov.getContext('2d');
+const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function draw(raw){
+  ctx.clearRect(0,0,ov.width,ov.height);ctx.lineWidth=3;
+  if(raw.pose){ctx.strokeStyle='#818cf8';ctx.beginPath();[[11,12],[11,13],[13,15],[12,14],[14,16]].forEach(([a,b])=>{ctx.moveTo(raw.pose[4*a]*ov.width,raw.pose[4*a+1]*ov.height);ctx.lineTo(raw.pose[4*b]*ov.width,raw.pose[4*b+1]*ov.height)});ctx.stroke()}
+  raw.hands.forEach(h=>{ctx.strokeStyle='#2dd4bf';ctx.beginPath();CONN.forEach(([a,b])=>{ctx.moveTo(h.norm[3*a]*ov.width,h.norm[3*a+1]*ov.height);ctx.lineTo(h.norm[3*b]*ov.width,h.norm[3*b+1]*ov.height)});ctx.stroke()});
+}
+function pack(hr,pr,t){
+  const hands=[];
+  if(hr&&hr.landmarks)hr.landmarks.forEach((lm,i)=>{const w=hr.worldLandmarks[i],hd=hr.handedness[i]&&hr.handedness[i][0],norm=new Float32Array(63),world=new Float32Array(63);
+    for(let k=0;k<21;k++){norm[3*k]=lm[k].x;norm[3*k+1]=lm[k].y;norm[3*k+2]=lm[k].z;world[3*k]=w[k].x;world[3*k+1]=w[k].y;world[3*k+2]=w[k].z}
+    hands.push({label:hd?hd.categoryName:'?',norm,world})});
+  let pose=null;if(pr&&pr.landmarks&&pr.landmarks[0]){const p=pr.landmarks[0];pose=new Float32Array(100);for(let k=0;k<25;k++){pose[4*k]=p[k].x;pose[4*k+1]=p[k].y;pose[4*k+2]=p[k].z;pose[4*k+3]=p[k].visibility==null?0:p[k].visibility}}
+  return {t,hands,pose};
+}
+/* ---------- camera + MediaPipe (same loading logic as the recorder; works offline if collector/mediapipe exists) ---------- */
+const MP_VER='0.10.14',MP_URL='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MP_VER+'/vision_bundle.mjs',MP_WASM='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MP_VER+'/wasm';
+const HAND_MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',POSE_MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const LOCAL=['vision_bundle.mjs','wasm/vision_wasm_internal.js','wasm/vision_wasm_internal.wasm','hand_landmarker.task','pose_landmarker_lite.task'],LDIR='../collector/mediapipe/';
+async function haveLocal(){try{for(const f of LOCAL){const r=await fetch(LDIR+f,{method:'HEAD',cache:'no-store'});if(!r.ok)return false}return true}catch(e){return false}}
+async function startCamera(){
+  $('#err').textContent='';$('#pCam').textContent='camera: loading';$('#bStart').disabled=true;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false});
+    const v=$('#vid');v.srcObject=stream;await v.play();ov.width=v.videoWidth;ov.height=v.videoHeight;$('#ph').hidden=true;
+    const local=await haveLocal();let mp,fileset;
+    try{mp=await import(local?LDIR+'vision_bundle.mjs':MP_URL);fileset=await mp.FilesetResolver.forVisionTasks(local?LDIR+'wasm':MP_WASM)}
+    catch(e){throw new Error(local?'The files in collector/mediapipe could not be loaded: '+e:'Could not load the hand-tracking library. No internet, or the network blocks cdn.jsdelivr.net. Run collector/download_offline.py once with internet, then this page works offline.')}
+    const mk=async(C,model,o)=>{const b=d=>Object.assign({baseOptions:{modelAssetPath:model,delegate:d},runningMode:'VIDEO'},o);try{return await C.createFromOptions(fileset,b('GPU'))}catch(e){return await C.createFromOptions(fileset,b('CPU'))}};
+    const hand=await mk(mp.HandLandmarker,local?LDIR+'hand_landmarker.task':HAND_MODEL,{numHands:2,minHandDetectionConfidence:0.5,minHandPresenceConfidence:0.5,minTrackingConfidence:0.5});
+    const pose=await mk(mp.PoseLandmarker,local?LDIR+'pose_landmarker_lite.task':POSE_MODEL,{numPoses:1,minPoseDetectionConfidence:0.5,minPosePresenceConfidence:0.5,minTrackingConfidence:0.5});
+    camOn=true;$('#pCam').textContent='camera: on ('+(local?'offline files':'internet')+')';$('#pCam').className='pill ok';$('#bStart').textContent='Camera running';
+    $('#calNote').textContent='Hand labels: your right hand is read as "'+calib.rightLabel+'" (saved from your recordings). If letters look mirrored, press Calibrate.';
+    let last=-1,n=0,t0=performance.now();
+    const tick=()=>{if(v.readyState>=2&&v.currentTime!==last){last=v.currentTime;const t=performance.now();let hr=null,pr=null;try{hr=hand.detectForVideo(v,t);pr=pose.detectForVideo(v,t)}catch(e){console.warn(e)}onFrame(pack(hr,pr,t));n++;if(t-t0>1000){fps=n*1000/(t-t0);n=0;t0=t;$('#pFps').textContent=fps.toFixed(0)+' fps'}}
+      v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};tick();
+  }catch(e){$('#err').textContent='Could not start the camera: '+(e&&e.message?e.message:e);$('#pCam').textContent='camera: error';$('#pCam').className='pill bad';$('#bStart').disabled=false}
+}
+$('#bStart').onclick=startCamera;
+$('#bCal').onclick=async()=>{
+  if(!camOn){$('#calNote').textContent='Start the camera first.';return}
+  $('#calNote').textContent='Show ONLY your RIGHT hand, palm to the camera, hold still 2 seconds…';calibCollect={};await new Promise(r=>setTimeout(r,2500));
+  const c=calibCollect;calibCollect=null;const e=Object.entries(c).sort((a,b)=>b[1]-a[1]),tot=e.reduce((s,x)=>s+x[1],0);
+  if(!e.length||tot<10||e[0][1]/tot<0.6){$('#calNote').textContent='Not sure which hand it was. Show only one hand, with better light, and try again.';return}
+  calib.rightLabel=e[0][0];store.set('sb_rightLabel',e[0][0]);$('#calNote').textContent='Saved: your right hand is read as "'+e[0][0]+'".';
+};
+/* ---------- controls ---------- */
+$('#sMode').onchange=()=>engine&&engine.setConfig({mode:$('#sMode').value});
+$('#sDom').onchange=()=>engine&&(engine.setConfig({dominant:$('#sDom').value}),engine.reset(),SBC.dropClips());
+[['rP','vP','pause',1],['rH','vH','hold',1],['rL','vL','letterConf',0.01],['rW','vW','wordConf',0.01],['rU','vU','unknownScale',1]].forEach(([r,v,k,m])=>{$('#'+r).oninput=()=>{const x=+$('#'+r).value;$('#'+v).textContent=x;engine&&engine.setConfig({[k]:m===1?x:x*m})}});
+$('#bSay').onclick=()=>{if(engine)handle(engine.flush())};
+$('#bClear').onclick=()=>{if(engine)engine.reset();SBC.dropClips();$('#sent').innerHTML='&nbsp;';$('#sentCf').innerHTML='';$('#unsure').textContent='';refresh()};
+$('#pal').innerHTML=WORDS.concat('A','B','C').map(w=>'<span class="g" data-w="'+w+'">'+w+'</span>').join('');
+$('#pal').addEventListener('click',e=>{const w=e.target.dataset&&e.target.dataset.w;if(w&&engine){engine.addToken(w,performance.now()/1000);SBC.addBlank();refresh()}});
+SBC.configure({calib:()=>calib.rightLabel,dominant:()=>$('#sDom').value,mp:MP_VER});SBC.openDb().then(fixCount);
+loadModels();
+window.__live={feed:(slots,pose,t)=>{SBC.frame({t,pose},slots);const ev=engine.push(slots,pose,t);handle(ev);return ev},engine:()=>engine,SBEngine};
+</script></div></body></html>

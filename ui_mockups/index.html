@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge — Complete 10-Screen Frontend UI Gallery</title>
+<style>
+  :root {
+    --bg: #070d18; --panel: #121a2b; --line: #23324f; --teal: #2dd4bf;
+    --indigo: #818cf8; --text: #eef4fc; --muted: #8ea3c2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(900px 500px at 15% 5%, rgba(45,212,191,0.10), transparent 60%), var(--bg);
+    color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; padding: 28px;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+  }
+  h1 { font-size: 26px; font-weight: 800; }
+  h1 span { color: var(--teal); }
+  p.sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #050a14; }
+  .meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .title { font-size: 16px; font-weight: 800; }
+  .desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .actions { display: flex; gap: 8px; flex-shrink: 0; }
+  a.btn {
+    text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    border: 1px solid var(--line); background: #172238; color: var(--text);
+  }
+  a.btn.teal { background: var(--teal); border-color: var(--teal); color: #03221d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sign<span>Bridge</span> • 10-Screen Frontend UI Pack</h1>
+      <p class="sub">Unified ASL Sign-to-Text &amp; Text-to-Sign Web Application Interface Blueprint</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn" href="../live/index.html">Open Live App</a>
+      <a class="btn" href="../textsign/index.html">Open Text-to-Sign</a>
+      <a class="btn" href="../collector/index.html">Open Data Collector</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <a href="01_command_hub.jpg" target="_blank"><img src="01_command_hub.jpg" alt="01 Command Hub"></a>
+      <div class="meta"><div><div class="title">01 • Command Hub &amp; Mode Launcher</div><div class="desc">Entry dashboard connecting Live Sign-to-Text, Text-to-Sign, Two-Way Bridge, and Practice/Data Studio.</div></div><div class="actions"><a class="btn teal" href="01_command_hub.jpg" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="02_live_translator.jpg" target="_blank"><img src="02_live_translator.jpg" alt="02 Live Translator"></a>
+      <div class="meta"><div><div class="title">02 • Live Sign-to-Text Workspace</div><div class="desc">Webcam landmark tracking, hold-steady progress bar, token chips, live sentence &amp; Speak Aloud TTS.</div></div><div class="actions"><a class="btn teal" href="02_live_translator.jpg" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="03_two_way_bridge.jpg" target="_blank"><img src="03_two_way_bridge.jpg" alt="03 Two-Way Bridge"></a>
+      <div class="meta"><div><div class="title">03 • Two-Way Deaf &amp; Hearing Bridge</div><div class="desc">Split-screen ASL-to-Text webcam, shared bilingual timeline, and Speech-to-Sign avatar reply.</div></div><div class="actions"><a class="btn teal" href="03_two_way_bridge.jpg" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="04_text_to_sign_avatar.png" target="_blank"><img src="04_text_to_sign_avatar.png" alt="04 Text-to-Sign Avatar"></a>
+      <div class="meta"><div><div class="title">04 • Text-to-Sign Avatar Studio</div><div class="desc">Animated signing avatar, 2.2x Hand Close-Up PiP, timeline scrubber, skin switcher &amp; ASL rules log.</div></div><div class="actions"><a class="btn" href="html/ui_04_text_to_sign_avatar.html" target="_blank">Open HTML</a><a class="btn teal" href="04_text_to_sign_avatar.png" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="05_teach_it_modal.png" target="_blank"><img src="05_teach_it_modal.png" alt="05 Teach-It Modal"></a>
+      <div class="meta"><div><div class="title">05 • Teach-It Active Correction Modal</div><div class="desc">30-frame clip replay, top alternative predictions, 3s missed-sign recording, and .zip retraining export.</div></div><div class="actions"><a class="btn" href="html/ui_05_teach_it_modal.html" target="_blank">Open HTML</a><a class="btn teal" href="05_teach_it_modal.png" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="06_calibration_tuning.png" target="_blank"><img src="06_calibration_tuning.png" alt="06 Calibration Tuning"></a>
+      <div class="meta"><div><div class="title">06 • Calibration, Tuning &amp; Sign Palette</div><div class="desc">Mirror calibration target, dominant hand toggle, threshold sliders, stability gauge &amp; manual sign palette.</div></div><div class="actions"><a class="btn" href="html/ui_06_calibration_tuning.html" target="_blank">Open HTML</a><a class="btn teal" href="06_calibration_tuning.png" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="07_data_collector.png" target="_blank"><img src="07_data_collector.png" alt="07 Data Collector"></a>
+      <div class="meta"><div><div class="title">07 • ASL Dataset Collector Studio</div><div class="desc">4-step workflow, lighting/pose QC chips, motion trail preview (J), REC bar &amp; vocabulary matrix.</div></div><div class="actions"><a class="btn" href="html/ui_07_data_collector.html" target="_blank">Open HTML</a><a class="btn teal" href="07_data_collector.png" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="08_model_analytics.png" target="_blank"><img src="08_model_analytics.png" alt="08 Model Analytics"></a>
+      <div class="meta"><div><div class="title">08 • Model Training &amp; Accuracy Analytics</div><div class="desc">Static (99.3%) &amp; Motion (98.7%) KPIs, per-sign bar chart, confusion pairs &amp; 4-fold CV breakdown.</div></div><div class="actions"><a class="btn" href="html/ui_08_model_analytics.html" target="_blank">Open HTML</a><a class="btn teal" href="08_model_analytics.png" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="09_dictionary_practice.jpg" target="_blank"><img src="09_dictionary_practice.jpg" alt="09 Dictionary Practice"></a>
+      <div class="meta"><div><div class="title">09 • ASL Dictionary &amp; Live Practice</div><div class="desc">Filterable A–Z &amp; phrase cards paired with reference motion guide and webcam accuracy match ring.</div></div><div class="actions"><a class="btn teal" href="09_dictionary_practice.jpg" target="_blank">Full Image</a></div></div>
+    </div>
+    <div class="card">
+      <a href="10_mobile_companion.png" target="_blank"><img src="10_mobile_companion.png" alt="10 Mobile Companion"></a>
+      <div class="meta"><div><div class="title">10 • Mobile &amp; Quick-Sign Companion</div><div class="desc">Responsive mobile Live Sign-to-Text and high-contrast Emergency / Quick-Sign tap board.</div></div><div class="actions"><a class="btn" href="html/ui_10_mobile_companion.html" target="_blank">Open HTML</a><a class="btn teal" href="10_mobile_companion.png" target="_blank">Full Image</a></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

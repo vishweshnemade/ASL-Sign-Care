@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge Data Collector</title>
+<style>
+:root{--bg:#0b1220;--panel:#121a2b;--panel2:#18233a;--line:#243350;--accent:#2dd4bf;--accent2:#818cf8;
+--amber:#fbbf24;--warn:#f43f5e;--text:#e6edf7;--muted:#8aa0bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI','DejaVu Sans',Arial,sans-serif;font-size:15px;min-width:1040px}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:21px}.logo b{color:var(--accent)}.logo small{font-weight:500;color:var(--muted);font-size:13px;margin-left:10px}
+.who{color:var(--muted);font-size:13px}.who b{color:var(--text)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(380px,1fr);gap:20px;padding:18px 24px}
+.cam{position:relative;background:#0a1222;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.mirror{position:absolute;inset:0;transform:scaleX(-1)}
+.mirror video,.mirror canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#0b1424cc;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--accent);border-color:var(--accent)}.chip.bad{color:var(--warn);border-color:var(--warn)}
+.big-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:800;color:#fff;
+text-shadow:0 4px 30px #000a;pointer-events:none}
+.big-cd.go{color:var(--accent)}
+.recbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:#070c17cc;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px;font-weight:700}
+.recbar i{display:block;height:8px;border-radius:4px;background:var(--warn);width:0}.recbar .track{flex:1;height:8px;border-radius:4px;background:#243350}
+.recbar .dotr{width:10px;height:10px;border-radius:50%;background:var(--warn)}
+.msg{position:absolute;left:14px;right:14px;bottom:46px;padding:10px 14px;border-radius:12px;font-weight:600;background:#0b1424ee;border:1px solid var(--line)}
+.msg.ok{border-color:var(--accent);color:var(--accent)}.msg.bad{border-color:var(--warn);color:#ffb4c0}
+.help{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:700;font-size:13px}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#04201c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h4{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0b1424;color:var(--text);font:inherit}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04201c}
+.btn.danger{border-color:var(--warn);color:#ffb4c0}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.now{display:flex;gap:16px;align-items:flex-start}
+.now .letter{font-size:76px;font-weight:800;line-height:1;color:var(--accent);min-width:96px;word-break:break-word}
+.now .letter.long{font-size:38px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;margin:0 6px 6px 0;background:var(--panel2);border:1px solid var(--line)}
+.badge.m{color:var(--accent2);border-color:var(--accent2)}.badge.s{color:var(--accent);border-color:var(--accent)}
+.desc{color:var(--text);font-size:14px;line-height:1.45;margin-top:4px}.desc.none{color:var(--amber)}
+.dots{display:flex;gap:7px;margin:14px 0 8px}.dots span{width:16px;height:16px;border-radius:50%;background:#243350}
+.dots span.done{background:var(--accent)}.dots span.cur{outline:2px solid var(--amber);outline-offset:2px}
+.cue{font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.it{min-width:44px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:12px;font-weight:700;text-align:center;color:var(--muted)}
+.it small{display:block;font-weight:500;font-size:10px}
+.it.part{border-color:var(--amber);color:var(--amber)}.it.full{border-color:var(--accent);color:var(--accent)}.it.act{background:#243350;color:#fff}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:none}
+.ok{color:var(--accent)}.bad{color:var(--warn)}.warn{color:var(--amber)}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.qc span{display:inline-block;margin:0 8px 4px 0;font-size:12px}
+.banner{background:#3b2a0b;border:1px solid var(--amber);color:#ffe3a3;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13px}
+.replay{position:relative;width:100%;aspect-ratio:16/9;background:#0a1222;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.replay canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+</style></head>
+<body>
+<header>
+  <div class="logo">Sign<b>Bridge</b><small>Data collector</small></div>
+  <div class="who" id="who"></div>
+</header>
+<div class="layout">
+  <section>
+    <div class="cam" id="cam">
+      <div class="mirror"><video id="video" playsinline muted></video><canvas id="ov"></canvas></div>
+      <div class="chips" id="chips"></div>
+      <div class="big-cd" id="cd" hidden></div>
+      <div class="msg" id="msg" hidden></div>
+      <div class="recbar" id="recbar" hidden><span class="dotr"></span><span>REC</span><div class="track"><i id="recfill"></i></div><span id="rectime"></span></div>
+    </div>
+    <div class="help" id="camHelp"></div>
+  </section>
+  <aside>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-tab="setup">1 Setup</button>
+      <button class="tab" data-tab="record">2 Record</button>
+      <button class="tab" data-tab="review">3 Review</button>
+      <button class="tab" data-tab="export">4 Export</button>
+    </nav>
+    <div id="view"></div>
+  </aside>
+</div>
+<script src="vocab.js"></script>
+<script type="module" src="app.js"></script>
+<script src="../shell.js"></script>
+</body></html>

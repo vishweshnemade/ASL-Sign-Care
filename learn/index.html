@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d18">
+<title>SignBridge — Learn ASL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/></svg></span>
+      <span class="brand-title">Learn <span>ASL</span></span>
+      <span class="brand-sub">Alphabet lessons · SignBridge</span>
+    </a>
+    <nav class="nav-pills hidden" id="main-nav" aria-label="Main navigation">
+      <a class="nav-pill active" href="#home">Dashboard</a><a class="nav-pill" href="#learn">Learn</a><a class="nav-pill" href="#practice">Practice</a><a class="nav-pill" href="#quiz">Quiz</a><a class="nav-pill" href="#revision">Revision</a><a class="nav-pill" href="#badges">Badges</a><a class="nav-pill" href="#progress">Progress</a>
+    </nav>
+    <div class="right">
+      <span class="pill teal hidden" id="user-pill"><span class="dot"></span><span id="user-label"></span></span>
+      <button class="btn ghost hidden" id="logout-button">Sign out</button>
+      <span class="pill" id="auth-pill"><span class="dot"></span> Progress saved to your account</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-view" class="auth">
+      <div class="card stage hero-copy">
+        <span class="pill indigo">ASL alphabet · A to Z</span>
+        <h1>Learn every letter, one handshape at a time</h1>
+        <p>Study each sign, practice until it sticks, then pass the quiz to unlock the next day.</p>
+        <div class="feat"><span class="pill teal">26 letters</span><span class="pill">6 short lessons</span><span class="pill amber">Daily streaks &amp; XP</span></div>
+      </div>
+      <div class="card">
+        <div class="seg"><button class="on" data-auth="login" type="button">Sign in</button><button data-auth="register" type="button">Create account</button></div>
+        <form id="login-form">
+          <h2>Welcome back</h2>
+          <label>User ID<input name="user_id" autocomplete="username" required minlength="3" placeholder="Your unique ID"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+          <button class="btn primary full big">Sign in</button>
+        </form>
+        <form id="register-form" class="hidden">
+          <h2>Start learning</h2>
+          <label>Full name<input name="name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
+          <label>User ID<input name="user_id" autocomplete="username" required minlength="3" maxlength="254" pattern="[A-Za-z0-9_.@\-]+" placeholder="Choose a unique ID or email"></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+          <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Type it again"></label>
+          <button class="btn primary full big">Create account</button>
+        </form>
+        <p id="auth-message" class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <div id="app-view" class="hidden">
+      <section id="home">
+        <div class="card stage hero" style="padding:0">
+          <div class="copy">
+            <span class="pill teal"><span class="dot"></span> Your learning space</span>
+            <h1 id="welcome-title">Welcome back</h1>
+            <p class="muted">Small daily steps build confident signing.</p>
+            <a class="btn primary big" href="#learn">Continue learning</a>
+          </div>
+          <svg viewBox="0 0 300 260" aria-hidden="true">
+            <g stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 230 L150 165 L120 120 L108 78"/><path d="M150 165 L142 108 L140 62"/><path d="M150 165 L168 110 L174 66"/><path d="M150 165 L192 128 L205 92"/><path d="M150 195 L105 168 L84 148"/></g>
+            <g fill="#eef4fc" stroke="#2dd4bf" stroke-width="2"><circle cx="150" cy="230" r="5"/><circle cx="108" cy="78" r="5"/><circle cx="140" cy="62" r="5"/><circle cx="174" cy="66" r="5"/><circle cx="205" cy="92" r="5"/><circle cx="84" cy="148" r="5"/></g>
+          </svg>
+        </div>
+        <p id="app-message" class="notice" role="status"></p>
+        <div class="kpis">
+          <div class="kpi t"><small>Current streak</small><strong id="streak">0 days</strong></div>
+          <div class="kpi i"><small>Total XP</small><strong id="xp">0</strong></div>
+          <div class="kpi"><small>Lessons complete</small><strong id="lessons-count">0 / 6</strong></div>
+          <div class="kpi a"><small>Alphabet learned</small><strong id="letters-count">0 / 26</strong></div>
+        </div>
+      </section>
+
+      <section id="learn" class="section">
+        <div class="sec-head"><h2>Learn the alphabet</h2><p>Study the handshapes, practice each letter, then complete the day.</p></div>
+        <div class="card av" id="avatar-studio">
+          <div class="av-grid">
+            <div class="av-stage" id="av-stage">
+              <canvas id="av-gl" aria-label="3D avatar showing the current ASL letter"></canvas>
+              <div class="av-loading" id="av-loading">Loading avatar…</div>
+              <div class="av-big" id="av-bigletter" aria-live="polite">A</div>
+              <div class="av-inset" id="av-inset"><span>Hand close-up</span></div>
+              <div class="av-hint">Drag to rotate · double-tap to reset</div>
+            </div>
+            <div class="av-panel">
+              <div class="card-label"><span>3D avatar tutor</span><span class="pill teal" id="av-now">Now signing A</span></div>
+              <p class="muted" id="av-explain">Press ▶ Watch avatar on any letter below, or pick a letter here.</p>
+              <button class="btn ghost" id="av-practice" data-act="practice-letter" data-letter="A" type="button">Practice this letter</button>
+              <form id="av-spellform">
+                <label for="av-word">Spell a word</label>
+                <div class="av-row"><input type="text" id="av-word" value="HELLO" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn primary" id="av-spellbtn" type="submit">Spell</button></div>
+                <div class="av-word" id="av-wordrow" aria-hidden="true"></div>
+              </form>
+              <div class="av-opts">
+                <label class="av-speed" for="av-speed">Speed <input type="range" id="av-speed" min="0.5" max="2" step="0.25" value="1"><span id="av-speedval">1×</span></label>
+                <label class="av-check"><input type="checkbox" id="av-repeat"> Repeat</label>
+                <label class="av-check"><input type="checkbox" id="av-sway"> Gentle sway</label>
+              </div>
+              <div class="av-seg" role="group" aria-label="Camera">
+                <button class="btn ghost" type="button" id="av-v-full" aria-pressed="true">Full body</button>
+                <button class="btn ghost" type="button" id="av-v-upper" aria-pressed="false">Upper body</button>
+                <button class="btn ghost" type="button" id="av-v-face" aria-pressed="false">Face</button>
+                <label class="av-check"><input type="checkbox" id="av-showinset" checked> Hand close-up</label>
+                <button class="btn ghost" type="button" id="av-resetview">Reset view</button>
+              </div>
+              <div><div class="av-keys" id="av-keys" role="group" aria-label="Letters"></div><p class="av-legend">● J and Z are drawn in motion</p></div>
+              <p class="av-note">The 26 poses follow standard fingerspelling descriptions, so thumb placement is approximate and the face stays neutral. Some letters read better from the side, so drag to rotate. Avatar: “Ready Player Me male avatar | VRChat/Game” by Ready Player Me, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (non-commercial use only), via <a href="https://sketchfab.com/3d-models/ready-player-me-male-avatar-vrchatgame-f3a7ba3f857646598120cd195348cae6" target="_blank" rel="noopener">Sketchfab</a>.</p>
+            </div>
+          </div>
+        </div>
+        <div id="lesson-list" class="lessons"><div class="card muted">Loading your lessons…</div></div>
+      </section>
+
+      <section id="practice" class="section">
+        <div class="sec-head"><h2>Practice a sign</h2><p>Look at the handshape and choose the matching letter.</p></div>
+        <div class="card stage practice" id="practice-card">
+          <div id="practice-area"><button class="btn primary big" id="practice-start">Start practice</button></div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <div class="sec-head"><h2>Quiz centre</h2><p>Finish a lesson to unlock its quiz. Pass with 4 of 5 correct.</p></div>
+        <div class="stepper" id="quiz-days"></div>
+        <div class="card" id="quiz-area"><p class="muted">Choose an unlocked day above to start its quiz.</p></div>
+      </section>
+
+      <section id="revision" class="section">
+        <div class="sec-head"><h2>Revision centre</h2><p>Letters you missed, plus what to learn next.</p></div>
+        <div class="card" id="revision-content">Loading revision suggestions…</div>
+      </section>
+
+      <section id="badges" class="section">
+        <div class="sec-head"><h2>Your badges</h2></div>
+        <div id="badge-list" class="badges"></div>
+      </section>
+
+      <section id="progress" class="section">
+        <div class="sec-head"><h2>Your progress</h2></div>
+        <div class="card">
+          <div class="card-label"><span>Alphabet completion</span><span class="pill teal" id="completion-label">0%</span></div>
+          <div class="track"><span id="completion-bar"></span></div>
+          <div id="progress-details"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><span><b style="color:var(--text)">Learn ASL</b> · Learn. Communicate. Connect.</span><span class="pill teal"><span class="dot"></span> Study sketches are simplified; confirm signs with a qualified ASL teacher</span></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+<script src="avatar.js" defer></script>
+<script src="script.js" defer></script>
+<script src="../shell.js"></script>
+</body>
+</html>

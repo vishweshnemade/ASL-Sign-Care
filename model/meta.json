@@ -1,0 +1,70 @@
+{
+ "feature_version": "sbf-1",
+ "t_motion": 16,
+ "mirror_left": true,
+ "members": [
+  "nagesh"
+ ],
+ "trained_on_takes": 289,
+ "models": {
+  "static": {
+   "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+   ],
+   "reject_below": 0.3,
+   "lopo_accuracy": 0.9929,
+   "solo": true
+  },
+  "motion": {
+   "classes": [
+    "BEAUTIFUL",
+    "FINISH",
+    "GOOD",
+    "HELLO",
+    "HELP",
+    "HOW",
+    "J",
+    "LOVE",
+    "MY",
+    "NAME",
+    "NO",
+    "PLEASE",
+    "SORRY",
+    "STOP",
+    "THANK YOU",
+    "WANT",
+    "WHAT",
+    "WHERE",
+    "YES",
+    "YOU",
+    "Z"
+   ],
+   "reject_below": 0.3,
+   "lopo_accuracy": 0.9866,
+   "solo": true
+  }
+ }
+}

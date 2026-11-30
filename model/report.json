@@ -1,0 +1,373 @@
+{
+ "static": {
+  "kind": "static",
+  "takes_tested": 140,
+  "accuracy": 0.9929,
+  "per_member": {
+   "fold1": 0.9787,
+   "fold2": 1.0,
+   "fold3": 1.0,
+   "fold4": 1.0
+  },
+  "per_sign": {
+   "A": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "B": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "C": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "D": {
+    "n": 4,
+    "recall": 1.0
+   },
+   "E": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "F": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "G": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "H": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "I": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "K": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "L": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "M": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "N": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "O": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "P": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "Q": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "R": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "S": {
+    "n": 5,
+    "recall": 1.0
+   },
+   "T": {
+    "n": 6,
+    "recall": 0.8333
+   },
+   "U": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "V": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "W": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "X": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "Y": {
+    "n": 6,
+    "recall": 1.0
+   }
+  },
+  "confusions": [
+   {
+    "true": "T",
+    "predicted": "A",
+    "count": 1
+   }
+  ],
+  "reject_below": 0.3,
+  "threshold_curve": [
+   {
+    "threshold": 0.3,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.35,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.4,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.55,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.6,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.65,
+    "precision": 0.9929,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.7,
+    "precision": 0.9928,
+    "coverage": 0.9929
+   },
+   {
+    "threshold": 0.75,
+    "precision": 0.9928,
+    "coverage": 0.9929
+   },
+   {
+    "threshold": 0.8,
+    "precision": 1.0,
+    "coverage": 0.9857
+   },
+   {
+    "threshold": 0.85,
+    "precision": 1.0,
+    "coverage": 0.9714
+   },
+   {
+    "threshold": 0.9,
+    "precision": 1.0,
+    "coverage": 0.9714
+   },
+   {
+    "threshold": 0.95,
+    "precision": 1.0,
+    "coverage": 0.9429
+   }
+  ]
+ },
+ "motion": {
+  "kind": "motion",
+  "takes_tested": 149,
+  "accuracy": 0.9866,
+  "per_member": {
+   "fold1": 0.9762,
+   "fold2": 1.0,
+   "fold3": 1.0,
+   "fold4": 0.9615
+  },
+  "per_sign": {
+   "BEAUTIFUL": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "FINISH": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "GOOD": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "HELLO": {
+    "n": 7,
+    "recall": 0.8571
+   },
+   "HELP": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "HOW": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "J": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "LOVE": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "MY": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "NAME": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "NO": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "PLEASE": {
+    "n": 6,
+    "recall": 1.0
+   },
+   "SORRY": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "STOP": {
+    "n": 8,
+    "recall": 1.0
+   },
+   "THANK YOU": {
+    "n": 7,
+    "recall": 0.8571
+   },
+   "WANT": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "WHAT": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "WHERE": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "YES": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "YOU": {
+    "n": 7,
+    "recall": 1.0
+   },
+   "Z": {
+    "n": 6,
+    "recall": 1.0
+   }
+  },
+  "confusions": [
+   {
+    "true": "THANK YOU",
+    "predicted": "PLEASE",
+    "count": 1
+   },
+   {
+    "true": "HELLO",
+    "predicted": "J",
+    "count": 1
+   }
+  ],
+  "reject_below": 0.3,
+  "threshold_curve": [
+   {
+    "threshold": 0.3,
+    "precision": 0.9866,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.35,
+    "precision": 0.9866,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.4,
+    "precision": 0.9866,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "precision": 0.9866,
+    "coverage": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "precision": 0.9863,
+    "coverage": 0.9799
+   },
+   {
+    "threshold": 0.55,
+    "precision": 0.9861,
+    "coverage": 0.9664
+   },
+   {
+    "threshold": 0.6,
+    "precision": 0.9861,
+    "coverage": 0.9664
+   },
+   {
+    "threshold": 0.65,
+    "precision": 0.993,
+    "coverage": 0.953
+   },
+   {
+    "threshold": 0.7,
+    "precision": 0.993,
+    "coverage": 0.953
+   },
+   {
+    "threshold": 0.75,
+    "precision": 1.0,
+    "coverage": 0.9128
+   },
+   {
+    "threshold": 0.8,
+    "precision": 1.0,
+    "coverage": 0.8993
+   },
+   {
+    "threshold": 0.85,
+    "precision": 1.0,
+    "coverage": 0.8859
+   },
+   {
+    "threshold": 0.9,
+    "precision": 1.0,
+    "coverage": 0.8188
+   },
+   {
+    "threshold": 0.95,
+    "precision": 1.0,
+    "coverage": 0.7383
+   }
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge Text to Sign</title>
+<style>
+:root{--bg:#0b1220;--panel:#121a2b;--panel2:#18233a;--line:#243350;--accent:#2dd4bf;--accent2:#818cf8;--amber:#fbbf24;--warn:#f43f5e;--text:#e6edf7;--muted:#8aa0bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI','DejaVu Sans',Arial,sans-serif;font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--accent)}.logo small{color:var(--muted);font-weight:500;font-size:13px;margin-left:10px}
+.tag{border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:16px 22px;max-width:1280px;margin:0 auto}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.ctrl{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04201c}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+select{background:#0b1424;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h4{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+textarea{width:100%;min-height:62px;resize:vertical;background:#0b1424;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12px;cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.gl{display:flex;flex-wrap:wrap;gap:6px}
+.g{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:13px;cursor:pointer}
+.g.cur{background:var(--accent);color:#04201c;border-color:var(--accent)}
+.g.spell{border-style:dashed}.g.bad{border-color:var(--warn);color:#ffb4c0}
+.sep{color:var(--muted);align-self:center}
+.muted{color:var(--muted)}.warn{color:var(--amber)}.small{font-size:12px;line-height:1.5}
+.log div{padding:3px 0;border-bottom:1px solid var(--line);font-size:12.5px}.log div:last-child{border:none}
+b.k{color:var(--accent2)}
+</style></head>
+<body>
+<header><div class="logo">Sign<b>Bridge</b><small>Text to sign</small></div><span class="tag">PROTOTYPE · signs not yet checked by a signer</span></header>
+<div class="wrap">
+  <section>
+    <div class="stage">
+      <canvas id="cv" width="780" height="660"></canvas>
+      <div class="ctrl">
+        <button class="btn primary" id="bPlay">Play</button>
+        <button class="btn" id="bPrev" title="previous sign">&#9664; Sign</button>
+        <button class="btn" id="bNext" title="next sign">Sign &#9654;</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+        <label class="muted small">Speed <select id="spd"><option value="0.25">0.25x</option><option value="0.5" selected>0.5x</option><option value="1">1x</option></select></label>
+        <label class="muted small">Skin <select id="skin"><option value="base">Base</option><option value="robo">Robo</option><option value="fox">Fox</option></select></label>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h4>What should the avatar sign?</h4>
+      <textarea id="txt" placeholder="Type, or press Speak">Hello, what is your name?</textarea>
+      <div class="ctrl" style="padding:8px 0 0;border:none">
+        <button class="btn primary" id="bGo">Sign it</button>
+        <button class="btn" id="bMic">Speak</button><span class="muted small" id="micMsg"></span>
+      </div>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="card"><h4>Sign sequence (ASL order)</h4><div class="gl" id="gl"></div><div class="small muted" style="margin-top:8px" id="cov"></div></div>
+    <div class="card"><h4>Current sign</h4><div id="cur" class="small muted">Press Play.</div></div>
+    <div class="card"><h4>How the rules decided</h4><div class="log" id="log"></div></div>
+  </aside>
+</div>
+<script src="avatar.js"></script>
+<script src="rules.js"></script>
+<script src="signs.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const cv=$('#cv');ctx=cv.getContext('2d');ORG.x=330;ORG.y=345;
+const VW=780,VH=660;
+const PRESETS=['Hello, what is your name?','My name is Anita.','Do you want help?'];
+let tl=null,res=null,t=0,playing=false,last=0,skin='base',speed=0.5;
+
+function faceAt(tt){for(const f of tl.faces)if(tt>=f.t0&&tt<=f.t1)return f.face;return 'neutral';}
+function markAt(tt){let m=null;for(const k of tl.marks){if(tt>=k.t0-0.05)m=k;}return m;}
+
+function bg(){const g=ctx.createRadialGradient(330,300,10,330,300,460);g.addColorStop(0,'#1c2a45');g.addColorStop(1,'#0e1627');
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;
+  for(let x=0;x<VW;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,VH);ctx.stroke();}
+  for(let y=0;y<VH;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke();}}
+
+function draw(){
+  bg();
+  if(!tl){return;}
+  const R=sample(tl.R,t),L=sample(tl.L,t);R.mirror=false;L.mirror=true;
+  figure(skin,{R,L},faceAt(t));
+  const m=markAt(t);
+  // close-up of the hands
+  const ix=VW-250,iy=14,iw=236,ih=236;
+  ctx.fillStyle='#0a1222';ctx.strokeStyle='#2dd4bf';ctx.lineWidth=2;rr(ix,iy,iw,ih,14);ctx.fill();ctx.stroke();
+  ctx.save();ctx.beginPath();ctx.roundRect(ix+2,iy+2,iw-4,ih-4,12);ctx.clip();
+  const seg=m?m.seg:{both:false,yaw:0.4,pitch:0.2,zoom:2.2};
+  handsView(seg.both?[R,L]:[R],ix+iw/2,iy+ih/2+10,seg.yaw,seg.pitch,HSTYLE[SK[skin].hand],{zoom:seg.zoom});
+  ctx.restore();txt('HAND CLOSE-UP',ix+14,iy+24,11,'#8aa0bd','700');
+  // caption
+  if(m){ctx.fillStyle='#070c17cc';ctx.fillRect(0,VH-54,VW,54);
+    txt(m.label,22,VH-18,26,'#e6edf7','800');
+    const fc=faceAt(t);if(fc!=='neutral')txt(fc==='wh'?'wh-question: eyebrows down':'yes/no question: eyebrows up',VW-20,VH-20,13,'#fbbf24','600','right');}
+}
+
+function render(){draw();$('#scrub').value=tl?Math.round(1000*t/tl.dur):0;
+  const m=tl&&markAt(t);document.querySelectorAll('.g[data-i]').forEach(e=>e.classList.toggle('cur',m&&+e.dataset.i===tl.marks.indexOf(m)));
+  if(m){const s=m.seg;$('#cur').innerHTML=`<b class="k">${m.label}</b><div style="margin:6px 0">${s.how||''}</div>`+(s.unsure?`<div class="warn">Check this: ${s.unsure}</div>`:'')+(s.notInVocab?'<div class="warn">Not in your sign-to-text list yet.</div>':'');}
+}
+function tick(now){if(playing){const dt=(now-last)/1000;last=now;t+=dt*speed;if(t>=tl.dur){t=tl.dur;playing=false;$('#bPlay').textContent='Replay';}render();}
+  requestAnimationFrame(tick);}
+requestAnimationFrame(n=>{last=n;tick(n);});
+
+function load(text){
+  res=SignRules.translate(text);tl=buildTimeline(res.sentences);t=0;playing=false;$('#bPlay').textContent='Play';
+  // sequence chips
+  const gl=$('#gl');gl.innerHTML='';
+  tl.marks.forEach((m,i)=>{if(i>0&&tl.marks[i-1].sentence!==m.sentence){const s=document.createElement('span');s.className='sep';s.textContent='/';gl.appendChild(s);}
+    const e=document.createElement('span');e.className='g'+(m.item.kind==='spell'?' spell':'');e.dataset.i=i;e.textContent=m.label;e.onclick=()=>{t=m.t0;playing=false;$('#bPlay').textContent='Play';render();};gl.appendChild(e);});
+  tl.flags.forEach(f=>{const e=document.createElement('span');e.className='g bad';e.textContent=(f.item.gloss||f.item.text)+' ✗';e.title=f.why;gl.appendChild(e);});
+  $('#cov').textContent=`${res.counts.signed} signs, ${res.counts.spelled} fingerspelled, ${res.counts.dropped} words dropped`+(tl.flags.length?` · ${tl.flags.length} not animated yet`:'');
+  // rule log
+  const lg=$('#log');lg.innerHTML='';
+  res.sentences.forEach(s=>{const d=document.createElement('div');d.innerHTML=`<b class="k">"${s.text}"</b> → ${s.items.map(i=>i.kind==='sign'?i.gloss:i.text.split('').join('-')).join(' ')}`;lg.appendChild(d);
+    s.log.dropped.forEach(x=>{const e=document.createElement('div');e.className='muted';e.textContent=`dropped "${x.word}": ${x.why}`;lg.appendChild(e);});
+    s.log.approx.forEach(x=>{const e=document.createElement('div');e.className='warn';e.textContent=`"${x.word}" → ${x.sign}: ${x.why}`;lg.appendChild(e);});
+    s.log.spelled.forEach(x=>{const e=document.createElement('div');e.textContent=`"${x}" is fingerspelled`;lg.appendChild(e);});
+    s.log.notes.forEach(x=>{const e=document.createElement('div');e.textContent=x;lg.appendChild(e);});
+    s.log.notInVocab.forEach(x=>{const e=document.createElement('div');e.className='warn';e.textContent=`${x}: not in the sign-to-text vocabulary`;lg.appendChild(e);});});
+  render();
+}
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<span class="chip" data-p="${i}">${p}</span>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#txt').value=PRESETS[+c.dataset.p];load($('#txt').value);});
+$('#bGo').onclick=()=>{load($('#txt').value);play();};
+function play(){if(!tl)return;if(t>=tl.dur)t=0;playing=true;last=performance.now();$('#bPlay').textContent='Pause';}
+$('#bPlay').onclick=()=>{if(playing){playing=false;$('#bPlay').textContent='Play';}else play();};
+$('#bNext').onclick=()=>{const n=tl.marks.find(m=>m.t0>t+0.05);if(n){t=n.t0;playing=false;$('#bPlay').textContent='Play';render();}};
+$('#bPrev').onclick=()=>{const p=tl.marks.filter(m=>m.t0<t-0.3).pop();t=p?p.t0:0;playing=false;$('#bPlay').textContent='Play';render();};
+$('#scrub').oninput=e=>{t=tl.dur*e.target.value/1000;playing=false;$('#bPlay').textContent='Play';render();};
+$('#spd').onchange=e=>speed=+e.target.value;
+$('#skin').onchange=e=>{skin=e.target.value;render();};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#bMic').onclick=()=>{if(!SR){$('#micMsg').textContent='Speech needs Chrome with internet.';return;}
+  const r=new SR();r.lang='en-IN';r.interimResults=false;$('#micMsg').textContent='Listening...';
+  r.onresult=e=>{const s=e.results[0][0].transcript;$('#txt').value=s;$('#micMsg').textContent='';load(s);play();};
+  r.onerror=e=>{$('#micMsg').textContent='Mic problem: '+e.error;};r.onend=()=>{if($('#micMsg').textContent==='Listening...')$('#micMsg').textContent='';};r.start();};
+
+/* hand-shape check sheet: open index.html?sheet=1 */
+function sheet(){
+  cv.width=1200;cv.height=620;const names=[['L_A','A'],['L_N','N'],['L_I','I'],['L_T','T'],['point','point (YOU/ME)'],['H','H (NAME)'],['five','5 (WHAT/WANT start)'],['claw','claw (WANT end)']];
+  ctx.fillStyle='#0b1220';ctx.fillRect(0,0,1200,620);
+  names.forEach((n,i)=>{const col=i%4,row=Math.floor(i/4),x=20+col*295,y=20+row*300;
+    ctx.fillStyle='#121a2b';ctx.strokeStyle='#243350';ctx.lineWidth=1.5;rr(x,y,275,280,14);ctx.fill();ctx.stroke();
+    const up=(n[0]==='five'||n[0]==='claw');
+    const mk=(dir,palm)=>({x:0,y:0,s:1,hs:HS[n[0]],dir,palm,mirror:false});
+    ctx.save();ctx.beginPath();ctx.roundRect(x+2,y+2,271,276,12);ctx.clip();
+    const pose=n[0]==='point'?mk([0.45,0.15,0.9],[-0.4,-0.8,0.3]):n[0]==='H'?mk([1,0.1,0],[0,0,1]):up?mk([0.12,0.4,0.9],[0,1,0.25]):mk([0.05,1,0.05],[0.12,0,1]);
+    handsView([pose],x+137,y+135,up?0:0.0,up?0.9:0.0,HSTYLE.base,{zoom:up?2.4:3.0});
+    ctx.restore();txt(n[1],x+14,y+266,14,'#8aa0bd','700');});
+}
+if(new URLSearchParams(location.search).get('sheet'))sheet();else load($('#txt').value);
+window.__app={load,seek:x=>{t=x;render();},get tl(){return tl;},setSkin:s=>{skin=s;render();}};
+</script>
+<script src="../shell.js"></script>
+</body></html>

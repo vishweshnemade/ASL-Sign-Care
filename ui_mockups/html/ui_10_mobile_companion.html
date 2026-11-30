@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge — Mobile & Quick-Sign Companion</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .showcase {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 58px; min-height: 0;
+  }
+  .phone {
+    width: 356px; height: 742px;
+    background: #060b14;
+    border: 3px solid #2b3c5e;
+    border-radius: 44px;
+    padding: 14px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(45, 212, 191, 0.12);
+    display: flex; flex-direction: column; position: relative;
+  }
+  .notch {
+    width: 112px; height: 22px; background: #02050a; border-radius: 99px;
+    margin: 0 auto 10px; border: 1px solid #1b2842;
+  }
+  .screen {
+    flex: 1; background: linear-gradient(180deg, #0d1628 0%, #09101d 100%);
+    border-radius: 30px; overflow: hidden; display: flex; flex-direction: column;
+    border: 1px solid var(--line);
+  }
+  .m-head {
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--line); background: rgba(11, 18, 32, 0.85);
+  }
+  .m-cam {
+    height: 305px; position: relative;
+    background: radial-gradient(circle at 50% 45%, rgba(45, 212, 191, 0.16), transparent 65%), #070d18;
+    border-bottom: 1px solid var(--line);
+  }
+  .m-hold {
+    position: absolute; left: 12px; right: 12px; bottom: 12px;
+    background: rgba(6, 11, 20, 0.88); border-radius: 12px; padding: 9px 12px;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .m-output {
+    flex: 1; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .speak-fab {
+    width: 100%; padding: 15px; border-radius: 16px;
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6); color: #03221d;
+    font-size: 16px; font-weight: 900; border: none;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 26px rgba(45, 212, 191, 0.35);
+  }
+  .emg-card {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(244, 63, 94, 0.09));
+    border: 1.5px solid rgba(244, 63, 94, 0.7); border-radius: 18px; padding: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 0 26px rgba(244, 63, 94, 0.2);
+  }
+  .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qcard {
+    background: #121c30; border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .qcard.teal { border-color: rgba(45, 212, 191, 0.5); background: rgba(45, 212, 191, 0.1); }
+  .qcard.indigo { border-color: rgba(129, 140, 248, 0.5); background: rgba(129, 140, 248, 0.1); }
+  .qtitle { font-size: 15px; font-weight: 800; }
+  .qsub { font-size: 11px; color: var(--muted); }
+  .caption-col {
+    width: 300px; display: flex; flex-direction: column; gap: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/>
+          <path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+        </svg>
+      </div>
+      <div class="brand-title">Sign<span>Bridge</span></div>
+      <div class="brand-sub">Responsive Mobile & Emergency Quick-Sign Companion</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <span class="pill teal"><span class="dot"></span> PWA Offline Ready</span>
+      <span class="pill indigo">High-Contrast Accessible Mode</span>
+    </div>
+  </header>
+
+  <div class="showcase">
+    <!-- Left Phone: Portrait Live Sign-to-Text -->
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="m-head">
+          <span style="font-weight:800;font-size:15px;">Sign<b style="color:var(--teal);">Bridge</b></span>
+          <span class="pill teal" style="padding:3px 9px;font-size:10.5px;"><span class="dot"></span> Live 60 FPS</span>
+        </div>
+        <div class="m-cam">
+          <svg viewBox="0 0 320 290" style="width:100%;height:100%;">
+            <ellipse cx="160" cy="105" rx="44" ry="52" fill="#1d2f4e"/>
+            <path d="M75 290 L92 195 Q160 175 228 195 L245 290 Z" fill="#172642"/>
+            <!-- Hand skeleton signing HELP -->
+            <g stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M160 220 L160 170 L142 135 L138 108"/>
+              <path d="M160 170 L158 130 L158 98"/>
+              <path d="M160 170 L175 132 L178 102"/>
+              <path d="M160 170 L192 142 L198 118"/>
+              <path d="M160 192 L130 175 L118 158"/>
+            </g>
+            <g fill="#eef4fc" stroke="#2dd4bf" stroke-width="1.5">
+              <circle cx="160" cy="220" r="4"/><circle cx="138" cy="108" r="4"/><circle cx="158" cy="98" r="4"/>
+              <circle cx="178" cy="102" r="4"/><circle cx="198" cy="118" r="4"/><circle cx="118" cy="158" r="4"/>
+            </g>
+          </svg>
+          <div class="m-hold">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+              <span>Holding: <b style="color:var(--teal);">HELP</b></span><span style="color:var(--teal);">96%</span>
+            </div>
+            <div style="height:6px;border-radius:99px;background:#1b2842;overflow:hidden;">
+              <div style="width:96%;height:100%;background:var(--teal);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="m-output">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;">Live Caption Output</div>
+            <div style="font-size:28px;font-weight:900;line-height:1.15;margin-top:8px;color:#fff;">I NEED HELP PLEASE</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;">
+              <span class="pill" style="padding:4px 9px;">I</span>
+              <span class="pill" style="padding:4px 9px;">NEED</span>
+              <span class="pill teal" style="padding:4px 9px;">HELP</span>
+              <span class="pill" style="padding:4px 9px;">PLEASE</span>
+            </div>
+          </div>
+          <button class="speak-fab">🔊 Speak Aloud Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Feature Callouts -->
+    <div class="caption-col">
+      <div class="card">
+        <div class="card-label"><span>Mobile-First Accessibility</span></div>
+        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">Designed for Real-World Conversations</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.55;">
+          Responsive single-column layout built on the same on-device engine—large high-contrast captions, one-tap speech synthesis, and zero internet dependency.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label"><span>Key Mobile Capabilities</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div><b style="color:var(--teal);">● Portrait Auto-Framing:</b> Guides head & shoulder visibility in tight spaces</div>
+          <div><b style="color:#a5b4fc;">● Instant Quick-Sign Cards:</b> Speaks & previews avatar signs in 1 tap</div>
+          <div><b style="color:#fda4af;">● Emergency Mode:</b> High-priority medical & safety phrases</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Phone: Quick-Sign & Emergency Phrase Board -->
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="m-head">
+          <span style="font-weight:800;font-size:14px;">Quick-Sign Board</span>
+          <span class="pill teal" style="padding:3px 9px;font-size:10.5px;">Auto-Speak ON</span>
+        </div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between;">
+          <div class="emg-card">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#fda4af;letter-spacing:1px;">URGENT ASSIST</div>
+              <div style="font-size:17px;font-weight:900;color:#fff;margin-top:2px;">CALL MEDICAL HELP</div>
+            </div>
+            <span style="font-size:24px;">🚨</span>
+          </div>
+
+          <div class="qgrid">
+            <div class="qcard teal"><div class="qtitle" style="color:var(--teal);">YES ✓</div><div class="qsub">Tap to speak & sign</div></div>
+            <div class="qcard"><div class="qtitle">NO ✕</div><div class="qsub">Tap to speak & sign</div></div>
+            <div class="qcard indigo"><div class="qtitle" style="color:#c7d2fe;">THANK YOU</div><div class="qsub">Polite reply</div></div>
+            <div class="qcard"><div class="qtitle">PLEASE WAIT</div><div class="qsub">Pause conversation</div></div>
+            <div class="qcard"><div class="qtitle">WATER</div><div class="qsub">Essential request</div></div>
+            <div class="qcard"><div class="qtitle">WHERE IS...?</div><div class="qsub">Ask directions</div></div>
+            <div class="qcard"><div class="qtitle">MY NAME IS</div><div class="qsub">Introduce self</div></div>
+            <div class="qcard"><div class="qtitle">SORRY</div><div class="qsub">Apology sign</div></div>
+          </div>
+
+          <div style="background:#121c30;border:1px solid var(--line);border-radius:16px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--teal);">Avatar Preview Ready</div>
+              <div style="font-size:11px;color:var(--muted);">Tap any card to animate & speak</div>
+            </div>
+            <button class="btn primary" style="padding:8px 12px;font-size:12px;">▶ Show</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

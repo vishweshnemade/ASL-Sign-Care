@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge — Model Training & Accuracy Analytics</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .kpi-val { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+  .main-grid { flex: 1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; min-height: 0; }
+  .chart-wrap { display: flex; flex-direction: column; justify-content: space-between; }
+  .bars {
+    flex: 1; display: flex; align-items: flex-end; gap: 11px; padding: 26px 10px 8px;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+  .bar {
+    width: 100%; border-radius: 7px 7px 3px 3px;
+    background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.2);
+    position: relative;
+  }
+  .bar.indigo { background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%); box-shadow: 0 0 14px rgba(129, 140, 248, 0.25); }
+  .bar.amber { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 0 14px rgba(251, 191, 36, 0.25); }
+  .bar-lbl { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .bar-pct { font-size: 10px; font-weight: 800; color: var(--text); }
+
+  .conf-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 12px; background: #09101d; border: 1px solid var(--line); margin-bottom: 9px;
+  }
+  .fold-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .fold {
+    background: #09101d; border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center;
+  }
+  .foot-bar {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 20px; display: flex; justify-content: space-between; align-items: center;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/>
+          <path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+        </svg>
+      </div>
+      <div class="brand-title">Sign<span>Bridge</span></div>
+      <div class="brand-sub">Model Training & Evaluation Analytics</div>
+    </div>
+    <div class="nav-pills">
+      <div class="nav-pill">Live Translator</div>
+      <div class="nav-pill">Text-to-Sign</div>
+      <div class="nav-pill">Data Collector</div>
+      <div class="nav-pill active">Analytics & Export</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn">Re-Train Models</button>
+      <button class="btn primary">⬇ Export JSON / ONNX Bundle</button>
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi" style="border-color:rgba(45,212,191,0.4);">
+      <div class="kpi-title">Static Model Accuracy</div>
+      <div class="kpi-val" style="color:var(--teal);">99.3%</div>
+      <div class="kpi-sub">140 unseen held-out takes · A–Z static</div>
+    </div>
+    <div class="kpi" style="border-color:rgba(129,140,248,0.4);">
+      <div class="kpi-title">Motion Model Accuracy</div>
+      <div class="kpi-val" style="color:#a5b4fc;">98.7%</div>
+      <div class="kpi-sub">149 unseen takes · J, Z & 19 words</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Median Browser Latency</div>
+      <div class="kpi-val">4.2 <span style="font-size:18px;color:var(--muted);">ms</span></div>
+      <div class="kpi-sub">On-device Web Worker inference</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Reject Confidence Gate</div>
+      <div class="kpi-val" style="color:var(--amber);">0.30</div>
+      <div class="kpi-sub">static_model (179 KB) · motion (4.7 MB)</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card chart-wrap">
+      <div class="card-label">
+        <span>Per-Sign Validation Accuracy (Static + Motion)</span>
+        <div style="display:flex;gap:12px;font-size:11px;text-transform:none;letter-spacing:0;">
+          <span style="color:var(--teal);">■ Static ≥95%</span>
+          <span style="color:#a5b4fc;">■ Motion (J / Z / Words)</span>
+          <span style="color:var(--amber);">■ Needs More Samples</span>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar" style="height:88%;"></div><span class="bar-lbl">A</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar" style="height:88%;"></div><span class="bar-lbl">B</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar" style="height:88%;"></div><span class="bar-lbl">C</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar" style="height:88%;"></div><span class="bar-lbl">D</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar" style="height:88%;"></div><span class="bar-lbl">E</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar indigo" style="height:88%;"></div><span class="bar-lbl" style="color:#a5b4fc;">J</span></div>
+        <div class="bar-col"><span class="bar-pct">96</span><div class="bar" style="height:83%;"></div><span class="bar-lbl">M</span></div>
+        <div class="bar-col"><span class="bar-pct">83</span><div class="bar amber" style="height:68%;"></div><span class="bar-lbl" style="color:var(--amber);">T</span></div>
+        <div class="bar-col"><span class="bar-pct">98</span><div class="bar indigo" style="height:85%;"></div><span class="bar-lbl" style="color:#a5b4fc;">Z</span></div>
+        <div class="bar-col"><span class="bar-pct">86</span><div class="bar amber" style="height:71%;"></div><span class="bar-lbl" style="color:var(--amber);">HELLO</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar indigo" style="height:88%;"></div><span class="bar-lbl" style="color:#a5b4fc;">HELP</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar indigo" style="height:88%;"></div><span class="bar-lbl" style="color:#a5b4fc;">GOOD</span></div>
+        <div class="bar-col"><span class="bar-pct">86</span><div class="bar amber" style="height:71%;"></div><span class="bar-lbl" style="color:var(--amber);">THX</span></div>
+        <div class="bar-col"><span class="bar-pct">100</span><div class="bar indigo" style="height:88%;"></div><span class="bar-lbl" style="color:#a5b4fc;">FINISH</span></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:12.5px;color:var(--muted);">
+        <span>Recommendation: Record 4 more takes for <b style="color:var(--amber);">T</b>, <b style="color:var(--amber);">HELLO</b>, and <b style="color:var(--amber);">THANK YOU</b> across 2 lighting conditions.</span>
+        <span class="pill teal" style="padding:3px 10px;">4-Fold CV Complete</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-label"><span>Top Confusion Pairs (Observed)</span><span style="color:var(--amber);">3 Total Errors</span></div>
+        <div class="conf-row">
+          <div><b>T</b> <span style="color:var(--muted);">predicted as</span> <b style="color:var(--amber);">A</b></div>
+          <span class="pill amber" style="padding:3px 9px;">1 miss</span>
+        </div>
+        <div class="conf-row">
+          <div><b>THANK YOU</b> <span style="color:var(--muted);">predicted as</span> <b style="color:var(--amber);">PLEASE</b></div>
+          <span class="pill amber" style="padding:3px 9px;">1 miss</span>
+        </div>
+        <div class="conf-row" style="margin-bottom:0;">
+          <div><b>HELLO</b> <span style="color:var(--muted);">predicted as</span> <b style="color:var(--amber);">J</b></div>
+          <span class="pill amber" style="padding:3px 9px;">1 miss</span>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="card-label"><span>4-Fold Cross Validation Breakdown</span><span>Static / Motion</span></div>
+          <div class="fold-grid">
+            <div class="fold"><div style="font-size:11px;color:var(--muted);">Fold 1</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;">98%</div><div style="font-size:11px;color:#a5b4fc;">98% mot</div></div>
+            <div class="fold"><div style="font-size:11px;color:var(--muted);">Fold 2</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;">100%</div><div style="font-size:11px;color:#a5b4fc;">100% mot</div></div>
+            <div class="fold"><div style="font-size:11px;color:var(--muted);">Fold 3</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;">100%</div><div style="font-size:11px;color:#a5b4fc;">100% mot</div></div>
+            <div class="fold"><div style="font-size:11px;color:var(--muted);">Fold 4</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;">100%</div><div style="font-size:11px;color:#a5b4fc;">96% mot</div></div>
+          </div>
+        </div>
+        <div style="background:#09101d;border:1px solid rgba(251,191,36,0.35);border-radius:11px;padding:10px 13px;font-size:12px;color:#fde68a;">
+          <b>Solo Mode Notice:</b> Validated on held-out takes from 1 signer. Add ≥3 team members via <code>merge_check.py</code> for cross-signer generalization.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-bar">
+    <div style="font-size:13px;color:var(--muted);">Artifacts ready in <code>model/</code>: <b>static_model.json</b> · <b>motion_model.json</b> · <b>golden.json</b> · <b>report.json</b></div>
+    <span class="pill teal"><span class="dot"></span> All Replay Tests Passing (replay_test.js)</span>
+  </div>
+</div>
+</body>
+</html>

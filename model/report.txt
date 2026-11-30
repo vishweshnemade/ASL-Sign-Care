@@ -1,0 +1,16 @@
+SOLO MODE: one signer. Numbers are for takes the model never saw, from the SAME person.
+They say nothing about other people. Add members later and rerun without --solo.
+
+=== STATIC model: held-out takes, same signer ===
+take accuracy on unseen takes: 99.3%  (140 takes)
+per fold: fold1 98%, fold2 100%, fold3 100%, fold4 100%
+weakest signs: T 83%, A 100%, B 100%, C 100%, D 100%, E 100%, F 100%, G 100%
+most confused: T->A x1
+suggested reject-below confidence: 0.3
+
+=== MOTION model: held-out takes, same signer ===
+take accuracy on unseen takes: 98.7%  (149 takes)
+per fold: fold1 98%, fold2 100%, fold3 100%, fold4 96%
+weakest signs: HELLO 86%, THANK YOU 86%, BEAUTIFUL 100%, FINISH 100%, GOOD 100%, HELP 100%, HOW 100%, J 100%
+most confused: THANK YOU->PLEASE x1, HELLO->J x1
+suggested reject-below confidence: 0.3

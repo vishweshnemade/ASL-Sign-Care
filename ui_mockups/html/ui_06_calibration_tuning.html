@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge — Calibration & Recognition Tuning</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .cal-stage {
+    height: 280px; background: #070d18; border: 1px solid var(--line); border-radius: 14px;
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #09101d;
+    padding: 5px; border-radius: 12px; border: 1px solid var(--line);
+  }
+  .seg div {
+    text-align: center; padding: 9px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted);
+  }
+  .seg div.on { background: var(--teal); color: #04211c; }
+  .palette { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pkey {
+    padding: 7px 11px; border-radius: 8px; background: #0a1324; border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 700; color: var(--text);
+  }
+  .pkey.word { border-color: rgba(129, 140, 248, 0.35); color: #c7d2fe; }
+  .pkey.hi { border-color: var(--teal); background: var(--teal-dim); color: var(--teal); }
+  .slider-row { padding: 13px 0; border-bottom: 1px solid rgba(35, 50, 79, 0.7); }
+  .slider-row:last-of-type { border-bottom: none; }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+  .slider-name { font-size: 14px; font-weight: 700; }
+  .slider-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .slider-val {
+    padding: 4px 10px; border-radius: 8px; background: var(--teal-dim); border: 1px solid rgba(45, 212, 191, 0.4);
+    color: var(--teal); font-weight: 800; font-size: 13px;
+  }
+  .track { height: 8px; border-radius: 99px; background: #1a2742; position: relative; }
+  .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--indigo)); }
+  .thumb {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--teal);
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8"/>
+          <path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+        </svg>
+      </div>
+      <div class="brand-title">Sign<span>Bridge</span></div>
+      <div class="brand-sub">Calibration & Recognition Tuning</div>
+    </div>
+    <div class="nav-pills">
+      <div class="nav-pill">Live Translator</div>
+      <div class="nav-pill active">Calibration & Tuning</div>
+      <div class="nav-pill">Text-to-Sign</div>
+      <div class="nav-pill">Data Collector</div>
+      <div class="nav-pill">Analytics</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <span class="pill teal"><span class="dot"></span> Right Hand Calibrated</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <div class="card-label"><span>Hand Dominance & Mirror Calibration</span><span class="pill teal" style="padding:2px 8px;font-size:10px;">VERIFIED</span></div>
+        <div class="cal-stage">
+          <svg viewBox="0 0 500 260" style="width:100%;height:100%;">
+            <circle cx="250" cy="130" r="102" fill="rgba(45,212,191,0.05)" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <circle cx="250" cy="130" r="76" fill="none" stroke="#23324f" stroke-width="1"/>
+            <g stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M250 212 L250 155 L220 112 L208 72"/>
+              <path d="M250 155 L242 102 L240 58"/>
+              <path d="M250 155 L268 104 L274 62"/>
+              <path d="M250 155 L292 118 L305 84"/>
+              <path d="M250 182 L205 158 L184 140"/>
+            </g>
+            <g fill="#eef4fc" stroke="#2dd4bf" stroke-width="2">
+              <circle cx="250" cy="212" r="5"/><circle cx="208" cy="72" r="5"/><circle cx="240" cy="58" r="5"/>
+              <circle cx="274" cy="62" r="5"/><circle cx="305" cy="84" r="5"/><circle cx="184" cy="140" r="5"/>
+            </g>
+          </svg>
+          <div style="position:absolute;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill teal">Mirror Offset: Right Hand</span>
+            <button class="btn" style="padding:6px 12px;font-size:12px;">Re-Calibrate Hand</button>
+          </div>
+        </div>
+        <div class="seg" style="margin-top:14px;">
+          <div class="on">I sign letters with Right Hand</div>
+          <div>I sign letters with Left Hand</div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;">
+        <div class="card-label"><span>Manual Backup Sign Palette</span><span>Click to insert into sentence</span></div>
+        <div class="palette">
+          <span class="pkey word hi">HELLO</span><span class="pkey word">MY</span><span class="pkey word">YES</span>
+          <span class="pkey word">NO</span><span class="pkey word">HELP</span><span class="pkey word">PLEASE</span>
+          <span class="pkey word">THANK YOU</span><span class="pkey word">WHAT</span><span class="pkey word">HOW</span>
+          <span class="pkey word">GOOD</span><span class="pkey word">SORRY</span><span class="pkey word">NAME</span>
+          <span class="pkey word">WHERE</span><span class="pkey word">LOVE</span><span class="pkey word">WANT</span>
+          <span class="pkey">A</span><span class="pkey">B</span><span class="pkey">C</span><span class="pkey">D</span>
+          <span class="pkey">E</span><span class="pkey">F</span><span class="pkey">G</span><span class="pkey">H</span>
+          <span class="pkey">I</span><span class="pkey hi">J</span><span class="pkey">K</span><span class="pkey">L</span>
+          <span class="pkey">M</span><span class="pkey">N</span><span class="pkey">O</span><span class="pkey">P</span>
+          <span class="pkey">R</span><span class="pkey">S</span><span class="pkey">T</span><span class="pkey">U</span>
+          <span class="pkey">V</span><span class="pkey">W</span><span class="pkey">X</span><span class="pkey">Y</span>
+          <span class="pkey hi">Z</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div class="card-label"><span>Real-Time Engine Tuning</span><button class="btn" style="padding:5px 11px;font-size:11px;">Reset Defaults</button></div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <div><div class="slider-name">Sentence Pause Timeout</div><div class="slider-desc">Silence window with hands down before finalizing sentence</div></div>
+            <span class="slider-val">1.6 s</span>
+          </div>
+          <div class="track"><div class="fill" style="width:38%;"></div><div class="thumb" style="left:38%;"></div></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <div><div class="slider-name">Letter Hold Duration</div><div class="slider-desc">Time a static handshape must stay steady to commit</div></div>
+            <span class="slider-val">0.60 s</span>
+          </div>
+          <div class="track"><div class="fill" style="width:34%;"></div><div class="thumb" style="left:34%;"></div></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <div><div class="slider-name">Letter Confidence Threshold</div><div class="slider-desc">Minimum static model probability required to accept A–Z</div></div>
+            <span class="slider-val">65%</span>
+          </div>
+          <div class="track"><div class="fill" style="width:48%;"></div><div class="thumb" style="left:48%;"></div></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <div><div class="slider-name">Word Confidence Threshold</div><div class="slider-desc">Minimum 30-frame motion model score for full words</div></div>
+            <span class="slider-val">50%</span>
+          </div>
+          <div class="track"><div class="fill" style="width:35%;"></div><div class="thumb" style="left:35%;"></div></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <div><div class="slider-name">Unknown-Sign Reject Strictness</div><div class="slider-desc">Lower values reject ambiguous or resting hand poses</div></div>
+            <span class="slider-val">1.10</span>
+          </div>
+          <div class="track"><div class="fill" style="width:42%;"></div><div class="thumb" style="left:42%;"></div></div>
+        </div>
+      </div>
+
+      <div style="background:#09101d;border:1px solid var(--line);border-radius:14px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">LIVE FRAME STABILITY GAUGE</div>
+          <div style="font-size:22px;font-weight:800;color:var(--teal);margin-top:2px;">92% Steady • Optimal</div>
+        </div>
+        <div style="width:240px;">
+          <div style="height:10px;border-radius:99px;background:#1a2742;overflow:hidden;">
+            <div style="width:92%;height:100%;background:linear-gradient(90deg,var(--teal),#34d399);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px;">
+            <span>Jitter: 0.014</span><span>Target: &lt; 0.040</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
